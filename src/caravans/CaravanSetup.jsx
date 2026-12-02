@@ -1,3 +1,10 @@
+import {
+  STARTING_GOLD,
+  CAMEL_COST,
+  WATER_COST,
+  GUIDE_COST,
+  CARGO_CAPACITY,
+} from "./caravanConstants.js";
 import { useState } from "react";
 
 const API = import.meta.env.VITE_API;
@@ -6,6 +13,21 @@ const API = import.meta.env.VITE_API;
 export default function CaravanSetup() {
   const [error, setError] = useState(null);
   const [caravan, setCaravan] = useState(null);
+  const [selectedCamels, setSelectedCamels] = useState("");
+  const [startingWater, setStartingWater] = useState("10");
+  const [selectedGuide, setSelectedGuide] = useState("");
+
+  const camelCount = Number(selectedCamels);
+  const waterTotal = Number(startingWater);
+  const guideCost = selectedGuide === "yes" ? GUIDE_COST : 0;
+
+  const goldRemaining =
+    STARTING_GOLD -
+    camelCount * CAMEL_COST -
+    waterTotal * WATER_COST -
+    guideCost;
+
+  const cargoCapacity = camelCount * CARGO_CAPACITY;
 
   /* submits setup choices for caravan and stores the saved caravan or an error. */
   const onCreateCaravan = async (formData) => {
@@ -56,7 +78,12 @@ export default function CaravanSetup() {
 
         <label>
           Choose 2 or 3 camels — 10 gold and 10 cargo spaces each.
-          <select name="camels" defaultValue="" required>
+          <select
+            name="camels"
+            value={selectedCamels}
+            onChange={(e) => setSelectedCamels(e.target.value)}
+            required
+          >
             <option value="" disabled>
               Choose 2 or 3
             </option>
@@ -72,14 +99,20 @@ export default function CaravanSetup() {
             name="water"
             min="0"
             step="1"
-            defaultValue="10"
+            value={startingWater}
+            onChange={(e) => setStartingWater(e.target.value)}
             required
           />
         </label>
 
         <label>
           Hire a guide for your caravan - 8 gold
-          <select name="hasGuide" defaultValue="" required>
+          <select
+            name="hasGuide"
+            value={selectedGuide}
+            onChange={(e) => setSelectedGuide(e.target.value)}
+            required
+          >
             <option value="" disabled>
               Choose Yes or No
             </option>
@@ -87,6 +120,15 @@ export default function CaravanSetup() {
             <option value="no">No</option>
           </select>
         </label>
+
+        {selectedCamels && (
+          <div>
+            <p>Gold remaining: {goldRemaining}</p>
+            <p>
+              Cargo used: {waterTotal} of {cargoCapacity}
+            </p>
+          </div>
+        )}
 
         <button type="submit">Confirm Caravan Setup</button>
         {error && <output>{error}</output>}

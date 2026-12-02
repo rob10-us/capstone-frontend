@@ -2,7 +2,7 @@ import { Route, Routes } from "react-router";
 import Layout from "./layout/Layout";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
-import CaravanSetup from "./caravans/CaravanSetup";
+import CaravanSetup from "./caravans/CaravanSetup.jsx";
 
 export default function App() {
   return (
