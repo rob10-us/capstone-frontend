@@ -1,5 +1,41 @@
+import { useState } from "react";
+
+const API = import.meta.env.VITE_API;
+
 /** displays the starting caravan setup screen */
 export default function CaravanSetup() {
+  const [error, setError] = useState(null);
+  const [caravan, setCaravan] = useState(null);
+
+  /* submits setup choices for caravan and stores the saved caravan or an error. */
+  const onCreateCaravan = async (formData) => {
+    setError(null);
+
+    const name = formData.get("name");
+    const camels = Number(formData.get("camels"));
+    const water = Number(formData.get("water"));
+    const hasGuide = formData.get("hasGuide") === "yes";
+
+    try {
+      const response = await fetch(API + "/caravans", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, camels, water, hasGuide }),
+      });
+
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+
+      const savedCaravan = await response.json();
+      setCaravan(savedCaravan);
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
   return (
     <section>
       <h1>Saltbound: Survive the Sahara</h1>
@@ -12,7 +48,7 @@ export default function CaravanSetup() {
         your caravan must first survive the Sahara to collect its reward.
       </p>
 
-      <form>
+      <form action={onCreateCaravan}>
         <label>
           Caravan name
           <input type="text" name="name" required />
@@ -53,7 +89,18 @@ export default function CaravanSetup() {
         </label>
 
         <button type="submit">Confirm Caravan Setup</button>
+        {error && <output>{error}</output>}
       </form>
+      {caravan && (
+        <div>
+          <h2>{caravan.name} is ready to cross the desert!</h2>
+          <p>Camels: {caravan.camels}</p>
+          <p>Water: {caravan.water}</p>
+          <p>Salt: {caravan.salt}</p>
+          <p>Gold remaining: {caravan.gold}</p>
+          <p>Guide: {caravan.has_guide ? "Yes" : "No"}</p>
+        </div>
+      )}
     </section>
   );
 }
