@@ -11,6 +11,8 @@ export default function Login() {
   const [error, setError] = useState(null);
 
   const onLogin = async (formData) => {
+    setError(null);
+
     const username = formData.get("username");
     const password = formData.get("password");
     try {
@@ -27,13 +29,13 @@ export default function Login() {
       <form action={onLogin}>
         <label>
           Username
-          <input type="username" name="username" required />
+          <input type="text" name="username" required />
         </label>
         <label>
           Password
           <input type="password" name="password" required />
         </label>
-        <button>Login</button>
+        <button type="submit">Login</button>
         {error && <output>{error}</output>}
       </form>
       <Link to="/register">Need an account? Register here.</Link>

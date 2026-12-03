@@ -11,6 +11,8 @@ export default function Register() {
   const [error, setError] = useState(null);
 
   const onRegister = async (formData) => {
+    setError(null);
+
     const username = formData.get("username");
     const password = formData.get("password");
     try {
@@ -27,13 +29,13 @@ export default function Register() {
       <form action={onRegister}>
         <label>
           Username
-          <input type="text" name="username" />
+          <input type="text" name="username" required />
         </label>
         <label>
           Password
           <input type="password" name="password" required />
         </label>
-        <button>Register</button>
+        <button type="submit">Register</button>
         {error && <output>{error}</output>}
       </form>
       <Link to="/login">Already have an account? Log in here.</Link>
