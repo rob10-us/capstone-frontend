@@ -29,6 +29,11 @@ export default function CaravanSetup() {
 
   const cargoCapacity = camelCount * CARGO_CAPACITY;
 
+  const waterBudget = STARTING_GOLD - camelCount * CAMEL_COST - guideCost;
+
+  const affordableWater = Math.floor(waterBudget / WATER_COST);
+
+  const maxWater = Math.min(cargoCapacity, affordableWater);
   /* submits setup choices for caravan and stores the saved caravan or an error. */
   const onCreateCaravan = async (formData) => {
     setError(null);
@@ -63,11 +68,12 @@ export default function CaravanSetup() {
       <h1>Saltbound: Survive the Sahara</h1>
       <h2>Outfit your Caravan</h2>
       <p>
-        Your caravan begins its journey in Sijilmasa. Spend your 50 gold on
-        camels, water, and an optional guide—but save enough to buy salt at your
-        first stop, Taghaza. Every slab takes up space you could use for water
-        on the journey to Walata, where you'll sell your salt. Choose wisely:
-        your caravan must first survive the Sahara to collect its reward.
+        Your caravan begins its journey in Sijilmasa. Spend your {STARTING_GOLD}{" "}
+        gold on camels, water, and an optional guide—but save enough to buy salt
+        at your first stop, Taghaza. Deliver more salt to Walata to earn more
+        gold and a higher final score. Every slab takes up space you could use
+        for water on the journey to Walata, so choose wisely: your caravan must
+        first survive the Sahara to collect its reward.
       </p>
 
       <form action={onCreateCaravan}>
@@ -77,7 +83,8 @@ export default function CaravanSetup() {
         </label>
 
         <label>
-          Choose 2 or 3 camels — 10 gold and 10 cargo spaces each.
+          Choose 2 or 3 camels — {CAMEL_COST} gold and {CARGO_CAPACITY} cargo
+          spaces each.
           <select
             name="camels"
             value={selectedCamels}
@@ -98,11 +105,18 @@ export default function CaravanSetup() {
             type="number"
             name="water"
             min="0"
+            max={selectedCamels ? maxWater : undefined}
             step="1"
             value={startingWater}
             onChange={(e) => setStartingWater(e.target.value)}
             required
           />
+          {selectedCamels && (
+            <p>
+              Your caravan can afford up to {maxWater} waterskins with this
+              setup
+            </p>
+          )}
         </label>
 
         <label>
@@ -124,9 +138,24 @@ export default function CaravanSetup() {
         {selectedCamels && (
           <div>
             <p>Gold remaining: {goldRemaining}</p>
+            {goldRemaining >= 0 && goldRemaining < 10 && (
+              <p>
+                You don't have much gold left for trading. You can change your
+                purchases to afford more salt at Taghaza.
+              </p>
+            )}
+
             <p>
               Cargo used: {waterTotal} of {cargoCapacity}
             </p>
+
+            {waterTotal === cargoCapacity && (
+              <p>
+                Your cargo is full. Travel to Taghaza will free some space as
+                you use water, but remember to save gold to buy salt when you
+                arrive.
+              </p>
+            )}
           </div>
         )}
 
