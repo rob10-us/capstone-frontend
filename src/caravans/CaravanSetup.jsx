@@ -6,11 +6,14 @@ import {
   CARGO_CAPACITY,
 } from "./caravanConstants.js";
 import { useState } from "react";
+import { useAuth } from "../auth/AuthContext.jsx";
 
 const API = import.meta.env.VITE_API;
 
 /** displays the starting caravan setup screen */
 export default function CaravanSetup() {
+  const { token } = useAuth();
+
   const [error, setError] = useState(null);
   const [caravan, setCaravan] = useState(null);
   const [selectedCamels, setSelectedCamels] = useState("");
@@ -48,6 +51,7 @@ export default function CaravanSetup() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ name, camels, water, hasGuide }),
       });
