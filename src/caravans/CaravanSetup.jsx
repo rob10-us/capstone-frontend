@@ -7,15 +7,16 @@ import {
 } from "./caravanConstants.js";
 import { useState } from "react";
 import { useAuth } from "../auth/AuthContext.jsx";
+import { useNavigate } from "react-router";
 
 const API = import.meta.env.VITE_API;
 
 /** displays the starting caravan setup screen */
 export default function CaravanSetup() {
   const { token } = useAuth();
+  const navigate = useNavigate();
 
   const [error, setError] = useState(null);
-  const [caravan, setCaravan] = useState(null);
   const [selectedCamels, setSelectedCamels] = useState("");
   const [startingWater, setStartingWater] = useState("10");
   const [selectedGuide, setSelectedGuide] = useState("");
@@ -37,7 +38,8 @@ export default function CaravanSetup() {
   const affordableWater = Math.floor(waterBudget / WATER_COST);
 
   const maxWater = Math.min(cargoCapacity, affordableWater);
-  /* submits setup choices for caravan and stores the saved caravan or an error. */
+
+  /* Saves setup choices for caravan and opens the Journey screen. */
   const onCreateCaravan = async (formData) => {
     setError(null);
 
@@ -61,7 +63,7 @@ export default function CaravanSetup() {
       }
 
       const savedCaravan = await response.json();
-      setCaravan(savedCaravan);
+      navigate("/journey/" + savedCaravan.id);
     } catch (e) {
       setError(e.message);
     }
@@ -139,43 +141,33 @@ export default function CaravanSetup() {
           </select>
         </label>
 
-        {selectedCamels && (
-          <div>
-            <p>Gold remaining: {goldRemaining}</p>
-            {goldRemaining >= 0 && goldRemaining < 10 && (
-              <p>
-                You don't have much gold left for trading. You can change your
-                purchases to afford more salt at Taghaza.
-              </p>
-            )}
-
+        <div>
+          <p>Gold remaining with current setup: {goldRemaining}</p>
+          {goldRemaining >= 0 && goldRemaining < 10 && (
             <p>
-              Cargo used: {waterTotal} of {cargoCapacity}
+              You don't have much gold left for trading. You can change your
+              purchases to afford more salt at Taghaza.
             </p>
+          )}
 
-            {waterTotal === cargoCapacity && (
-              <p>
-                Your cargo is full. Travel to Taghaza will free some space as
-                you use water, but remember to save gold to buy salt when you
-                arrive.
-              </p>
-            )}
-          </div>
-        )}
+          <p>
+            Cargo used: {waterTotal}
+            {selectedCamels
+              ? " of " + cargoCapacity
+              : " - choose camels to see capacity"}
+          </p>
+
+          {selectedCamels && waterTotal === cargoCapacity && (
+            <p>
+              Your cargo is full. Travel to Taghaza will free some space as you
+              use water, but remember to save gold to buy salt when you arrive.
+            </p>
+          )}
+        </div>
 
         <button type="submit">Confirm Caravan Setup</button>
         {error && <output>{error}</output>}
       </form>
-      {caravan && (
-        <div>
-          <h2>{caravan.name} is ready to cross the desert!</h2>
-          <p>Camels: {caravan.camels}</p>
-          <p>Water: {caravan.water}</p>
-          <p>Salt: {caravan.salt}</p>
-          <p>Gold remaining: {caravan.gold}</p>
-          <p>Guide: {caravan.has_guide ? "Yes" : "No"}</p>
-        </div>
-      )}
     </section>
   );
 }
