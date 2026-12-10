@@ -3,6 +3,10 @@ import { useParams } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 
 const API = import.meta.env.VITE_API;
+const sceneNames = {
+  sijilmasa: "Sijilmasa",
+  taghaza: "Taghaza",
+};
 
 /** displays a caravan's journey using the ID from the URL */
 export default function Journey() {
@@ -11,6 +15,8 @@ export default function Journey() {
 
   const [caravan, setCaravan] = useState(null);
   const [error, setError] = useState(null);
+  const [isTraveling, setIsTraveling] = useState(false);
+  const [travelError, setTravelError] = useState(null);
 
   useEffect(() => {
     let ignoreResponse = false;
@@ -51,6 +57,31 @@ export default function Journey() {
     };
   }, [id, token]);
 
+  /** travels toward Taghaza and displays the saved outcome. */
+  const onTravel = async () => {
+    setTravelError(null);
+    setIsTraveling(true);
+
+    try {
+      const response = await fetch(API + "/caravans/" + id + "/travel", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+
+      const savedCaravan = await response.json();
+      setCaravan(savedCaravan);
+    } catch (e) {
+      setTravelError(e.message);
+    } finally {
+      setIsTraveling(false);
+    }
+  };
   return (
     <section>
       <h1>Caravan Journey</h1>
@@ -64,14 +95,67 @@ export default function Journey() {
       ) : (
         <div>
           <h2>{caravan.name}</h2>
-          <p>Current scene: {caravan.current_scene}</p>
+          <p>
+            Location:{" "}
+            {caravan.status === "perished" &&
+            caravan.current_scene === "sijilmasa"
+              ? "Between Sijilmasa and Taghaza"
+              : (sceneNames[caravan.current_scene] ?? caravan.current_scene)}
+          </p>
           <p>Days elapsed: {caravan.days_elapsed}</p>
           <p>Water: {caravan.water}</p>
+          {caravan.water === 0 && caravan.status === "active" && (
+            <p>
+              Your caravan is out of water! Days remaining to find water:{" "}
+              {Math.max(0, 3 - caravan.days_without_water)}
+            </p>
+          )}
           <p>Salt: {caravan.salt}</p>
           <p>Gold: {caravan.gold}</p>
           <p>Camels: {caravan.camels}</p>
           <p>Guide: {caravan.has_guide ? "Yes" : "No"}</p>
           <p>Status: {caravan.status}</p>
+
+          {caravan.status === "active" &&
+            caravan.current_scene === "sijilmasa" && (
+              <section>
+                <h3>Leaving Sijilmasa</h3>
+                <p>
+                  A five day journey lies between you and Taghaza, where you can
+                  buy salt. Your caravan uses one waterskin per game day. Check
+                  your caravan's supplies before you set out on your journey.
+                </p>
+
+                {caravan.water < 5 && (
+                  <p>
+                    Your water will run out before Taghaza. Your caravan can
+                    survive fewer than three game days without water, but the
+                    countdown carries into the next leg unless you refill.
+                  </p>
+                )}
+
+                <button type="button" onClick={onTravel} disabled={isTraveling}>
+                  {isTraveling ? "Traveling..." : "Travel to Taghaza"}
+                </button>
+
+                {travelError && <output>{travelError}</output>}
+              </section>
+            )}
+
+          {caravan.status === "active" &&
+            caravan.current_scene === "taghaza" && (
+              <p>
+                You have reached Taghaza, where you can purchase salt to sell at
+                the end of your Journey.
+              </p>
+            )}
+
+          {caravan.status === "perished" && (
+            <p>
+              {caravan.name} perished under the harsh desert conditions after
+              three game days without water.
+            </p>
+          )}
         </div>
       )}
     </section>
