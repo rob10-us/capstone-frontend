@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { useAuth } from "../auth/AuthContext";
+import SaltTrading from "./SaltTrading.jsx";
 
 const API = import.meta.env.VITE_API;
 const sceneNames = {
@@ -19,7 +20,7 @@ export default function Journey() {
   const [travelError, setTravelError] = useState(null);
 
   useEffect(() => {
-    let ignoreResponse = false;
+    // let ignoreResponse = false;
 
     setCaravan(null);
     setError(null);
@@ -39,14 +40,10 @@ export default function Journey() {
         }
 
         const savedCaravan = await response.json();
-
-        if (!ignoreResponse) {
-          setCaravan(savedCaravan);
-        }
+        console.log(savedCaravan);
+        setCaravan(savedCaravan);
       } catch (e) {
-        if (!ignoreResponse) {
-          setError(e.message);
-        }
+        setError(e.message);
       }
     }
 
@@ -144,10 +141,14 @@ export default function Journey() {
 
           {caravan.status === "active" &&
             caravan.current_scene === "taghaza" && (
-              <p>
-                You have reached Taghaza, where you can purchase salt to sell at
-                the end of your Journey.
-              </p>
+              <section>
+                <p>
+                  You have reached Taghaza. Buy salt here to sell for gold in
+                  Walata—but leave enough room for the water your caravan needs
+                  to survive.
+                </p>
+                <SaltTrading caravan={caravan} onPurchase={setCaravan} />
+              </section>
             )}
 
           {caravan.status === "perished" && (
