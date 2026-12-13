@@ -7,6 +7,8 @@ const API = import.meta.env.VITE_API;
 const sceneNames = {
   sijilmasa: "Sijilmasa",
   taghaza: "Taghaza",
+  leaving_taghaza: "Taghaza",
+  sandstorm: "Sandstorm",
 };
 
 /** displays a caravan's journey using the ID from the URL */
@@ -20,8 +22,6 @@ export default function Journey() {
   const [travelError, setTravelError] = useState(null);
 
   useEffect(() => {
-    // let ignoreResponse = false;
-
     setCaravan(null);
     setError(null);
 
@@ -40,7 +40,6 @@ export default function Journey() {
         }
 
         const savedCaravan = await response.json();
-        console.log(savedCaravan);
         setCaravan(savedCaravan);
       } catch (e) {
         setError(e.message);
@@ -48,13 +47,9 @@ export default function Journey() {
     }
 
     loadCaravan();
-
-    return () => {
-      ignoreResponse = true;
-    };
   }, [id, token]);
 
-  /** travels toward Taghaza and displays the saved outcome. */
+  /** travels toward the next location/scene/encounter and displays the saved outcome. */
   const onTravel = async () => {
     setTravelError(null);
     setIsTraveling(true);
@@ -148,6 +143,83 @@ export default function Journey() {
                   to survive.
                 </p>
                 <SaltTrading caravan={caravan} onPurchase={setCaravan} />
+              </section>
+            )}
+
+          {caravan.status === "active" &&
+            caravan.current_scene === "leaving_taghaza" && (
+              <section>
+                <h3>Leaving Taghaza</h3>
+                <p>
+                  Your caravan's journey to Walata continues beyond the dunes,
+                  where an oasis offers a chance to replenish your water along
+                  the way. Make sure you are prepared before leaving Taghaza.
+                </p>
+
+                <button type="button" onClick={onTravel} disabled={isTraveling}>
+                  {isTraveling ? "Traveling..." : "Leave Taghaza"}
+                </button>
+
+                {travelError && <output>{travelError}</output>}
+              </section>
+            )}
+
+          {caravan.status === "active" &&
+            caravan.current_scene === "sandstorm" && (
+              <section>
+                <h3>Caught in a Sandstorm</h3>
+                <p>
+                  Three days south of Taghaza, your caravan presses toward
+                  Walata, camels loaded with salt. Before anyone spots the
+                  danger, the camels halt and refuse to move. A dirty brass haze
+                  rises on the horizon, swallowing the desert sky. A massive
+                  wall of sand nearly a mile tall rolls menacingly toward the
+                  caravan. You must decide how to weather the storm. Every day
+                  of delay will cost precious water.
+                </p>
+
+                <h4>How will your caravan survive the sandstorm?</h4>
+
+                <section>
+                  <h4>Wait Out the Storm</h4>
+                  <p>
+                    Gather your caravan and hunker down with your camels until
+                    the sandstorm settles. Waiting takes three days, using one
+                    waterskin per day. No camels or cargo will be lost to the
+                    storm.
+                  </p>
+                  <button type="button" disabled>
+                    Choose This Option
+                  </button>
+                </section>
+
+                <section>
+                  <h4>Push Through</h4>
+                  <p>
+                    Urge your caravan forward through the blinding sand. There
+                    is no additional delay, but you risk losing a camel to the
+                    storm and losing precious salt and cargo space.
+                  </p>
+                  <button type="button" disabled>
+                    Choose This Option
+                  </button>
+                </section>
+
+                <section>
+                  <h4>Follow Your Guide</h4>
+                  <p>
+                    Your guide leads the caravan to shelter. Reaching safety and
+                    waiting for the storm to pass takes one day, using one
+                    waterskin. No camels or cargo will be lost to the storm.
+                  </p>
+
+                  {!caravan.has_guide && (
+                    <p>You need a guide to be able to choose this option</p>
+                  )}
+                  <button type="button" disabled>
+                    Choose This Option
+                  </button>
+                </section>
               </section>
             )}
 
