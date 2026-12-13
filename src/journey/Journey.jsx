@@ -9,6 +9,7 @@ const sceneNames = {
   taghaza: "Taghaza",
   leaving_taghaza: "Taghaza",
   sandstorm: "Sandstorm",
+  after_sandstorm: "Desert Trail between Taghaza and Walata",
 };
 
 /** displays a caravan's journey using the ID from the URL */
@@ -20,6 +21,8 @@ export default function Journey() {
   const [error, setError] = useState(null);
   const [isTraveling, setIsTraveling] = useState(false);
   const [travelError, setTravelError] = useState(null);
+  const [isResolvingStorm, setIsResolvingStorm] = useState(false);
+  const [stormError, setStormError] = useState(null);
 
   useEffect(() => {
     setCaravan(null);
@@ -74,6 +77,33 @@ export default function Journey() {
       setIsTraveling(false);
     }
   };
+
+  const onStormChoice = async (choice) => {
+    setStormError(null);
+    setIsResolvingStorm(true);
+
+    try {
+      const response = await fetch(API + "/caravans/" + id + "/storm", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ choice }),
+      });
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+
+      const savedCaravan = await response.json();
+      setCaravan(savedCaravan);
+    } catch (e) {
+      setStormError(e.message);
+    } finally {
+      setIsResolvingStorm(false);
+    }
+  };
+
   return (
     <section>
       <h1>Caravan Journey</h1>
@@ -188,7 +218,11 @@ export default function Journey() {
                     waterskin per day. No camels or cargo will be lost to the
                     storm.
                   </p>
-                  <button type="button" disabled>
+                  <button
+                    type="button"
+                    onClick={() => onStormChoice("wait")}
+                    disabled={isResolvingStorm}
+                  >
                     Choose This Option
                   </button>
                 </section>
@@ -200,7 +234,11 @@ export default function Journey() {
                     is no additional delay, but you risk losing a camel to the
                     storm and losing precious salt and cargo space.
                   </p>
-                  <button type="button" disabled>
+                  <button
+                    type="button"
+                    onClick={() => onStormChoice("push")}
+                    disabled={isResolvingStorm}
+                  >
                     Choose This Option
                   </button>
                 </section>
@@ -216,13 +254,30 @@ export default function Journey() {
                   {!caravan.has_guide && (
                     <p>You need a guide to be able to choose this option</p>
                   )}
-                  <button type="button" disabled>
+                  <button
+                    type="button"
+                    onClick={() => onStormChoice("guide")}
+                    disabled={!caravan.has_guide || isResolvingStorm}
+                  >
                     Choose This Option
                   </button>
                 </section>
+                {isResolvingStorm && <p>Determining sandstorm outcome...</p>}
+                {stormError && <output>{stormError}</output>}
               </section>
             )}
 
+          {caravan.status === "active" &&
+            caravan.current_scene === "after_sandstorm" && (
+              <section>
+                <h3>The Dust Settles...</h3>
+                <p>
+                  The sandstorm has passed. Take stock of your caravan's camels
+                  and supplies before continuing toward the oasis on the road to
+                  Walata.
+                </p>
+              </section>
+            )}
           {caravan.status === "perished" && (
             <p>
               {caravan.name} perished under the harsh desert conditions after
