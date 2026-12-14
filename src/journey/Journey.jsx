@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 import SaltTrading from "./SaltTrading.jsx";
 
@@ -12,6 +12,7 @@ const sceneNames = {
   after_sandstorm: "Desert Trail between Taghaza and Walata",
   oasis: "Oasis",
   leaving_oasis: "Oasis",
+  walata: "Walata",
 };
 
 /** displays a caravan's journey using the ID from the URL */
@@ -391,9 +392,34 @@ export default function Journey() {
                   Walata. Five days of desert travel remain before you can sell
                   your salt and claim the rewards of your journey.
                 </p>
+
+                <button type="button" onClick={onTravel} disabled={isTraveling}>
+                  {isTraveling ? "Traveling..." : "Travel to Walata"}
+                </button>
+
+                {travelError && <output>{travelError}</output>}
               </section>
             )}
 
+          {caravan.status === "completed" &&
+            caravan.current_scene === "walata" && (
+              <section>
+                <h3>Victory! Your Caravan Reached Walata!</h3>
+                <p>
+                  At last, your weary caravan arrives in Walata. The salt you
+                  carried across the Sahara has been sold. Enjoy your
+                  hard-earned riches!{" "}
+                </p>
+
+                <p>Salt delivered: {caravan.salt_delivered} slabs</p>
+                <p>Final score: {caravan.score}</p>
+                <p>Days to Reach Walata: {caravan.days_elapsed}</p>
+                <p>Surviving camels: {caravan.camels}</p>
+                <p>Need to figure out what to include on this screen</p>
+
+                <Link to="/setup">Start a New Caravan</Link>
+              </section>
+            )}
           {caravan.status === "perished" && (
             <p>
               {caravan.name} perished under the harsh desert conditions after
