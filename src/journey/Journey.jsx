@@ -5,6 +5,7 @@ import SaltTrading from "./SaltTrading.jsx";
 import JourneySidebar from "./JourneySidebar.jsx";
 import Sandstorm from "./Sandstorm.jsx";
 import Oasis from "./Oasis.jsx";
+import DepartureLayout from "./DepartureLayout.jsx";
 
 const API = import.meta.env.VITE_API;
 
@@ -145,13 +146,15 @@ export default function Journey() {
 
           {caravan.status === "active" &&
             caravan.current_scene === "sijilmasa" && (
-              <section>
-                <h3>Leaving Sijilmasa</h3>
-                <p>
-                  A five day journey lies between you and Taghaza, where you can
-                  buy salt. Your caravan uses one waterskin per game day. Check
-                  your caravan's supplies before you set out on your journey.
-                </p>
+              <>
+                <DepartureLayout
+                  title="Leaving Sijilmasa"
+                  description="A five-day journey lies between you and Taghaza, where you can buy salt. Your caravan uses one waterskin per game day. Check your caravan's supplies before setting out."
+                  buttonText="Click to Continue"
+                  onTravel={onTravel}
+                  isTraveling={isTraveling}
+                  travelError={travelError}
+                />
 
                 {caravan.water < 5 && (
                   <p>
@@ -160,13 +163,7 @@ export default function Journey() {
                     countdown carries into the next leg unless you refill.
                   </p>
                 )}
-
-                <button type="button" onClick={onTravel} disabled={isTraveling}>
-                  {isTraveling ? "Traveling..." : "Travel to Taghaza"}
-                </button>
-
-                {travelError && <output>{travelError}</output>}
-              </section>
+              </>
             )}
 
           {caravan.status === "active" &&
@@ -183,20 +180,14 @@ export default function Journey() {
 
           {caravan.status === "active" &&
             caravan.current_scene === "leaving_taghaza" && (
-              <section>
-                <h3>Leaving Taghaza</h3>
-                <p>
-                  Your caravan's journey to Walata continues beyond the dunes,
-                  where an oasis offers a chance to replenish your water along
-                  the way. Make sure you are prepared before leaving Taghaza.
-                </p>
-
-                <button type="button" onClick={onTravel} disabled={isTraveling}>
-                  {isTraveling ? "Traveling..." : "Leave Taghaza"}
-                </button>
-
-                {travelError && <output>{travelError}</output>}
-              </section>
+              <DepartureLayout
+                title="Leaving Taghaza"
+                description="Your caravan's journey to Walata continues beyond the dunes, where an oasis offers a chance to replenish your water along the way. Make sure you are prepared before leaving Taghaza."
+                buttonText="Click to Continue"
+                onTravel={onTravel}
+                isTraveling={isTraveling}
+                travelError={travelError}
+              />
             )}
 
           {caravan.status === "active" &&
@@ -220,7 +211,7 @@ export default function Journey() {
                 </p>
 
                 <button type="button" onClick={onTravel} disabled={isTraveling}>
-                  {isTraveling ? "Traveling..." : "Travel to the Oasis"}
+                  {isTraveling ? "Traveling..." : "Click to Continue"}
                 </button>
 
                 {travelError && <output>{travelError}</output>}
@@ -237,20 +228,14 @@ export default function Journey() {
 
           {caravan.status === "active" &&
             caravan.current_scene === "leaving_oasis" && (
-              <section>
-                <h3>Leaving the Oasis</h3>
-                <p>
-                  Beyond the palms of the oasis lies the final stretch to
-                  Walata. Five days of desert travel remain before you can sell
-                  your salt and claim the rewards of your journey.
-                </p>
-
-                <button type="button" onClick={onTravel} disabled={isTraveling}>
-                  {isTraveling ? "Traveling..." : "Travel to Walata"}
-                </button>
-
-                {travelError && <output>{travelError}</output>}
-              </section>
+              <DepartureLayout
+                title="Leaving the Oasis"
+                description="Beyond the palms of the oasis lies the final stretch to Walata. Five days of desert travel remain before you can sell your salt and claim the rewards of your journey."
+                buttonText="Click to Continue"
+                onTravel={onTravel}
+                isTraveling={isTraveling}
+                travelError={travelError}
+              />
             )}
 
           {caravan.status === "completed" &&
