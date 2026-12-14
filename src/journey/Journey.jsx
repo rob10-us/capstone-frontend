@@ -10,6 +10,8 @@ const sceneNames = {
   leaving_taghaza: "Taghaza",
   sandstorm: "Sandstorm",
   after_sandstorm: "Desert Trail between Taghaza and Walata",
+  oasis: "Oasis",
+  leaving_oasis: "Oasis",
 };
 
 /** displays a caravan's journey using the ID from the URL */
@@ -23,6 +25,8 @@ export default function Journey() {
   const [travelError, setTravelError] = useState(null);
   const [isResolvingStorm, setIsResolvingStorm] = useState(false);
   const [stormError, setStormError] = useState(null);
+  const [isResolvingOasis, setIsResolvingOasis] = useState(false);
+  const [oasisError, setOasisError] = useState(null);
 
   useEffect(() => {
     setCaravan(null);
@@ -101,6 +105,33 @@ export default function Journey() {
       setStormError(e.message);
     } finally {
       setIsResolvingStorm(false);
+    }
+  };
+
+  /** applies the oasis choice and displays the saved outcome */
+  const onOasisChoice = async (choice) => {
+    setOasisError(null);
+    setIsResolvingOasis(true);
+
+    try {
+      const response = await fetch(API + "/caravans/" + id + "/oasis", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ choice }),
+      });
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+
+      const savedCaravan = await response.json();
+      setCaravan(savedCaravan);
+    } catch (e) {
+      setOasisError(e.message);
+    } finally {
+      setIsResolvingOasis(false);
     }
   };
 
@@ -276,8 +307,93 @@ export default function Journey() {
                   and supplies before continuing toward the oasis on the road to
                   Walata.
                 </p>
+
+                <button type="button" onClick={onTravel} disabled={isTraveling}>
+                  {isTraveling ? "Traveling..." : "Travel to the Oasis"}
+                </button>
+
+                {travelError && <output>{travelError}</output>}
               </section>
             )}
+          {caravan.status === "active" && caravan.current_scene === "oasis" && (
+            <section>
+              <h3>A Desert Oasis</h3>
+              <p>
+                Exhausted but determined to reach Walata, your caravan reaches
+                an oasis. The shallow pool offers a chance to replenish your
+                supplies, but its water is eerily still and murky near the
+                edges. It may offer relief from the desert heat, but you cannot
+                tell whether it is safe to drink.
+              </p>
+              <h4>What will your caravan do?</h4>
+
+              <section>
+                <h4>Refill at the pool</h4>
+                <p>
+                  Collect up to three waterskins if the pool's water is safe. If
+                  it is contaminated, you gain no usable water and your caravan
+                  falls ill, forcing a two-day rest that consumes precious
+                  supplies.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onOasisChoice("pool")}
+                  disabled={isResolvingOasis}
+                >
+                  Choose This Option
+                </button>
+              </section>
+
+              <section>
+                <h4>Continue without Refilling</h4>
+                <p>
+                  Leave the uncertain water behind and prepare to continue with
+                  your current supplies. No additional days pass.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onOasisChoice("continue")}
+                  disabled={isResolvingOasis}
+                >
+                  Choose This Option
+                </button>
+              </section>
+
+              <section>
+                <h4>Filter Water with your Guide</h4>
+                <p>
+                  Your guide helps filter water from the pool. Collect up to
+                  three waterskins without illness or an additional delay.
+                </p>
+
+                {!caravan.has_guide && (
+                  <p>You need a guide to be able to choose this option</p>
+                )}
+                <button
+                  type="button"
+                  onClick={() => onOasisChoice("guide")}
+                  disabled={!caravan.has_guide || isResolvingOasis}
+                >
+                  Choose This Option
+                </button>
+              </section>
+              {isResolvingOasis && <p>Determining oasis outcome...</p>}
+              {oasisError && <output>{oasisError}</output>}
+            </section>
+          )}
+
+          {caravan.status === "active" &&
+            caravan.current_scene === "leaving_oasis" && (
+              <section>
+                <h3>Leaving the Oasis</h3>
+                <p>
+                  Beyond the palms of the oasis lies the final stretch to
+                  Walata. Five days of desert travel remain before you can sell
+                  your salt and claim the rewards of your journey.
+                </p>
+              </section>
+            )}
+
           {caravan.status === "perished" && (
             <p>
               {caravan.name} perished under the harsh desert conditions after
