@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 import SaltTrading from "./SaltTrading.jsx";
 import JourneySidebar from "./JourneySidebar.jsx";
+import Sandstorm from "./Sandstorm.jsx";
+import Oasis from "./Oasis.jsx";
 
 const API = import.meta.env.VITE_API;
 
@@ -199,75 +201,12 @@ export default function Journey() {
 
           {caravan.status === "active" &&
             caravan.current_scene === "sandstorm" && (
-              <section>
-                <h3>Caught in a Sandstorm</h3>
-                <p>
-                  Three days south of Taghaza, your caravan presses toward
-                  Walata, camels loaded with salt. Before anyone spots the
-                  danger, the camels halt and refuse to move. A dirty brass haze
-                  rises on the horizon, swallowing the desert sky. A massive
-                  wall of sand nearly a mile tall rolls menacingly toward the
-                  caravan. You must decide how to weather the storm. Every day
-                  of delay will cost precious water.
-                </p>
-
-                <h4>How will your caravan survive the sandstorm?</h4>
-
-                <section>
-                  <h4>Wait Out the Storm</h4>
-                  <p>
-                    Gather your caravan and hunker down with your camels until
-                    the sandstorm settles. Waiting takes three days, using one
-                    waterskin per day. No camels or cargo will be lost to the
-                    storm.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onStormChoice("wait")}
-                    disabled={isResolvingStorm}
-                  >
-                    Choose This Option
-                  </button>
-                </section>
-
-                <section>
-                  <h4>Push Through</h4>
-                  <p>
-                    Urge your caravan forward through the blinding sand. There
-                    is no additional delay, but you risk losing a camel to the
-                    storm and losing precious salt and cargo space.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onStormChoice("push")}
-                    disabled={isResolvingStorm}
-                  >
-                    Choose This Option
-                  </button>
-                </section>
-
-                <section>
-                  <h4>Follow Your Guide</h4>
-                  <p>
-                    Your guide leads the caravan to shelter. Reaching safety and
-                    waiting for the storm to pass takes one day, using one
-                    waterskin. No camels or cargo will be lost to the storm.
-                  </p>
-
-                  {!caravan.has_guide && (
-                    <p>You need a guide to be able to choose this option</p>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => onStormChoice("guide")}
-                    disabled={!caravan.has_guide || isResolvingStorm}
-                  >
-                    Choose This Option
-                  </button>
-                </section>
-                {isResolvingStorm && <p>Determining sandstorm outcome...</p>}
-                {stormError && <output>{stormError}</output>}
-              </section>
+              <Sandstorm
+                caravan={caravan}
+                onStormChoice={onStormChoice}
+                isResolvingStorm={isResolvingStorm}
+                stormError={stormError}
+              />
             )}
 
           {caravan.status === "active" &&
@@ -288,70 +227,12 @@ export default function Journey() {
               </section>
             )}
           {caravan.status === "active" && caravan.current_scene === "oasis" && (
-            <section>
-              <h3>A Desert Oasis</h3>
-              <p>
-                Exhausted but determined to reach Walata, your caravan reaches
-                an oasis. The shallow pool offers a chance to replenish your
-                supplies, but its water is eerily still and murky near the
-                edges. It may offer relief from the desert heat, but you cannot
-                tell whether it is safe to drink.
-              </p>
-              <h4>What will your caravan do?</h4>
-
-              <section>
-                <h4>Refill at the pool</h4>
-                <p>
-                  Collect up to three waterskins if the pool's water is safe. If
-                  it is contaminated, you gain no usable water and your caravan
-                  falls ill, forcing a two-day rest that consumes precious
-                  supplies.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onOasisChoice("pool")}
-                  disabled={isResolvingOasis}
-                >
-                  Choose This Option
-                </button>
-              </section>
-
-              <section>
-                <h4>Continue without Refilling</h4>
-                <p>
-                  Leave the uncertain water behind and prepare to continue with
-                  your current supplies. No additional days pass.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => onOasisChoice("continue")}
-                  disabled={isResolvingOasis}
-                >
-                  Choose This Option
-                </button>
-              </section>
-
-              <section>
-                <h4>Filter Water with your Guide</h4>
-                <p>
-                  Your guide helps filter water from the pool. Collect up to
-                  three waterskins without illness or an additional delay.
-                </p>
-
-                {!caravan.has_guide && (
-                  <p>You need a guide to be able to choose this option</p>
-                )}
-                <button
-                  type="button"
-                  onClick={() => onOasisChoice("guide")}
-                  disabled={!caravan.has_guide || isResolvingOasis}
-                >
-                  Choose This Option
-                </button>
-              </section>
-              {isResolvingOasis && <p>Determining oasis outcome...</p>}
-              {oasisError && <output>{oasisError}</output>}
-            </section>
+            <Oasis
+              caravan={caravan}
+              onOasisChoice={onOasisChoice}
+              isResolvingOasis={isResolvingOasis}
+              oasisError={oasisError}
+            />
           )}
 
           {caravan.status === "active" &&
