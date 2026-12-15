@@ -1,0 +1,60 @@
+/* sidebar next to current encounter */
+.choice-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 22%) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Image box and encounter content */
+.choice-main {
+  min-width: 0;
+  border: 1px solid black;
+}
+
+.choice-image-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  border-bottom: 1px solid black;
+  background: darkslategray;
+  color: white;
+}
+
+.choice-content {
+  padding: 24px;
+}
+
+.choice-content h3 {
+  margin-top: 0;
+}
+
+.choice-content p {
+  line-height: 1.5;
+}
+
+/* Three choice cards */
+.choice-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.choice-options > section {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid black;
+  background: white;
+}
+
+.choice-options button {
+  margin-top: auto;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.choice-options button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

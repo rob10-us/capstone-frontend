@@ -11,7 +11,7 @@ const sceneNames = {
 
 export default function JourneySidebar({ caravan }) {
   return (
-    <aside>
+    <aside className="journey-sidebar">
       <h2>{caravan.name}</h2>
       <p>
         Location:{" "}

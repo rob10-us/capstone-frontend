@@ -1,0 +1,10 @@
+/* Caravan Stats */
+.journey-sidebar {
+  padding: 20px;
+  border: 1px solid black;
+  background: white;
+}
+
+.journey-sidebar h2 {
+  margin-top: 0;
+}

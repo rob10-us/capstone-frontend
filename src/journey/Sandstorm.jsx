@@ -18,58 +18,59 @@ export default function Sandstorm({
       </p>
 
       <h4>How will your caravan survive the sandstorm?</h4>
+      <div className="choice-options">
+        <section>
+          <h4>Wait Out the Storm</h4>
+          <p>
+            Gather your caravan and hunker down with your camels until the
+            sandstorm settles. Waiting takes three days, using one waterskin per
+            day. No camels or cargo will be lost to the storm.
+          </p>
+          <button
+            type="button"
+            onClick={() => onStormChoice("wait")}
+            disabled={isResolvingStorm}
+          >
+            Choose This Option
+          </button>
+        </section>
 
-      <section>
-        <h4>Wait Out the Storm</h4>
-        <p>
-          Gather your caravan and hunker down with your camels until the
-          sandstorm settles. Waiting takes three days, using one waterskin per
-          day. No camels or cargo will be lost to the storm.
-        </p>
-        <button
-          type="button"
-          onClick={() => onStormChoice("wait")}
-          disabled={isResolvingStorm}
-        >
-          Choose This Option
-        </button>
-      </section>
+        <section>
+          <h4>Push Through</h4>
+          <p>
+            Urge your caravan forward through the blinding sand. There is no
+            additional delay, but you risk losing a camel to the storm and
+            losing precious salt and cargo space.
+          </p>
+          <button
+            type="button"
+            onClick={() => onStormChoice("push")}
+            disabled={isResolvingStorm}
+          >
+            Choose This Option
+          </button>
+        </section>
 
-      <section>
-        <h4>Push Through</h4>
-        <p>
-          Urge your caravan forward through the blinding sand. There is no
-          additional delay, but you risk losing a camel to the storm and losing
-          precious salt and cargo space.
-        </p>
-        <button
-          type="button"
-          onClick={() => onStormChoice("push")}
-          disabled={isResolvingStorm}
-        >
-          Choose This Option
-        </button>
-      </section>
+        <section>
+          <h4>Follow Your Guide</h4>
+          <p>
+            Your guide leads the caravan to shelter. Reaching safety and waiting
+            for the storm to pass takes one day, using one waterskin. No camels
+            or cargo will be lost to the storm.
+          </p>
 
-      <section>
-        <h4>Follow Your Guide</h4>
-        <p>
-          Your guide leads the caravan to shelter. Reaching safety and waiting
-          for the storm to pass takes one day, using one waterskin. No camels or
-          cargo will be lost to the storm.
-        </p>
-
-        {!caravan.has_guide && (
-          <p>You need a guide to be able to choose this option</p>
-        )}
-        <button
-          type="button"
-          onClick={() => onStormChoice("guide")}
-          disabled={!caravan.has_guide || isResolvingStorm}
-        >
-          Choose This Option
-        </button>
-      </section>
+          {!caravan.has_guide && (
+            <p>You need a guide to be able to choose this option</p>
+          )}
+          <button
+            type="button"
+            onClick={() => onStormChoice("guide")}
+            disabled={!caravan.has_guide || isResolvingStorm}
+          >
+            Choose This Option
+          </button>
+        </section>
+      </div>
       {isResolvingStorm && <p>Determining sandstorm outcome...</p>}
       {stormError && <output>{stormError}</output>}
     </section>

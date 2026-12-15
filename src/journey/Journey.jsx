@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 import SaltTrading from "./SaltTrading.jsx";
-import JourneySidebar from "./JourneySidebar.jsx";
 import Sandstorm from "./Sandstorm.jsx";
 import Oasis from "./Oasis.jsx";
 import DepartureLayout from "./DepartureLayout.jsx";
+import ChoiceLayout from "./ChoiceLayout.jsx";
+import JourneySidebar from "./JourneySidebar.jsx";
+import "./journey.css";
 
 const API = import.meta.env.VITE_API;
 
@@ -130,9 +132,19 @@ export default function Journey() {
     }
   };
 
+  const isDeparture =
+    caravan &&
+    caravan.status === "active" &&
+    [
+      "sijilmasa",
+      "leaving_taghaza",
+      "after_sandstorm",
+      "leaving_oasis",
+    ].includes(caravan.current_scene);
+
   return (
-    <section>
-      <h1>Caravan Journey</h1>
+    <section className="journey-page">
+      {!isDeparture && <h1>Caravan Journey</h1>}
 
       {!token ? (
         <p>You need to log in to load your caravan</p>
@@ -142,8 +154,6 @@ export default function Journey() {
         <p>Loading your caravan...</p>
       ) : (
         <div>
-          <JourneySidebar caravan={caravan} />
-
           {caravan.status === "active" &&
             caravan.current_scene === "sijilmasa" && (
               <>
@@ -168,14 +178,18 @@ export default function Journey() {
 
           {caravan.status === "active" &&
             caravan.current_scene === "taghaza" && (
-              <section>
-                <p>
-                  You have reached Taghaza. Buy salt here to sell for gold in
-                  Walata—but leave enough room for the water your caravan needs
-                  to survive.
-                </p>
-                <SaltTrading caravan={caravan} onPurchase={setCaravan} />
-              </section>
+              <div className="trading-layout">
+                <JourneySidebar caravan={caravan} />
+
+                <section className="trading-content">
+                  <p>
+                    You have reached Taghaza. Buy salt here to sell for gold in
+                    Walata—but leave enough room for the water your caravan
+                    needs to survive.
+                  </p>
+                  <SaltTrading caravan={caravan} onPurchase={setCaravan} />
+                </section>
+              </div>
             )}
 
           {caravan.status === "active" &&
@@ -192,38 +206,39 @@ export default function Journey() {
 
           {caravan.status === "active" &&
             caravan.current_scene === "sandstorm" && (
-              <Sandstorm
-                caravan={caravan}
-                onStormChoice={onStormChoice}
-                isResolvingStorm={isResolvingStorm}
-                stormError={stormError}
-              />
+              <ChoiceLayout caravan={caravan}>
+                <Sandstorm
+                  caravan={caravan}
+                  onStormChoice={onStormChoice}
+                  isResolvingStorm={isResolvingStorm}
+                  stormError={stormError}
+                />
+              </ChoiceLayout>
             )}
 
           {caravan.status === "active" &&
             caravan.current_scene === "after_sandstorm" && (
-              <section>
-                <h3>The Dust Settles...</h3>
-                <p>
-                  The sandstorm has passed. Take stock of your caravan's camels
+              <DepartureLayout
+                title="The Dust Settles..."
+                description="The sandstorm has passed. Take stock of your caravan's camels
                   and supplies before continuing toward the oasis on the road to
-                  Walata.
-                </p>
-
-                <button type="button" onClick={onTravel} disabled={isTraveling}>
-                  {isTraveling ? "Traveling..." : "Click to Continue"}
-                </button>
-
-                {travelError && <output>{travelError}</output>}
-              </section>
+                  Walata."
+                buttonText="Click to Continue"
+                onTravel={onTravel}
+                isTraveling={isTraveling}
+                travelError={travelError}
+              />
             )}
+
           {caravan.status === "active" && caravan.current_scene === "oasis" && (
-            <Oasis
-              caravan={caravan}
-              onOasisChoice={onOasisChoice}
-              isResolvingOasis={isResolvingOasis}
-              oasisError={oasisError}
-            />
+            <ChoiceLayout caravan={caravan}>
+              <Oasis
+                caravan={caravan}
+                onOasisChoice={onOasisChoice}
+                isResolvingOasis={isResolvingOasis}
+                oasisError={oasisError}
+              />
+            </ChoiceLayout>
           )}
 
           {caravan.status === "active" &&
@@ -240,28 +255,38 @@ export default function Journey() {
 
           {caravan.status === "completed" &&
             caravan.current_scene === "walata" && (
-              <section>
-                <h3>Victory! Your Caravan Reached Walata!</h3>
-                <p>
-                  At last, your weary caravan arrives in Walata. The salt you
-                  carried across the Sahara has been sold. Enjoy your
-                  hard-earned riches!{" "}
-                </p>
+              <div className="results-layout">
+                <JourneySidebar caravan={caravan} />
 
-                <p>Salt delivered: {caravan.salt_delivered} slabs</p>
-                <p>Final score: {caravan.score}</p>
-                <p>Days to Reach Walata: {caravan.days_elapsed}</p>
-                <p>Surviving camels: {caravan.camels}</p>
-                <p>Need to figure out what to include on this screen</p>
+                <section className="results-content">
+                  <h3>Victory! Your Caravan Reached Walata!</h3>
+                  <p>
+                    At last, your weary caravan arrives in Walata. The salt you
+                    carried across the Sahara has been sold. Enjoy your
+                    hard-earned riches!{" "}
+                  </p>
 
-                <Link to="/setup">Start a New Caravan</Link>
-              </section>
+                  <p>Salt delivered: {caravan.salt_delivered} slabs</p>
+                  <p>Final score: {caravan.score}</p>
+                  <p>Days to Reach Walata: {caravan.days_elapsed}</p>
+                  <p>Surviving camels: {caravan.camels}</p>
+                  <p>Need to figure out what to include on this screen</p>
+
+                  <Link to="/setup">Start a New Caravan</Link>
+                </section>
+              </div>
             )}
           {caravan.status === "perished" && (
-            <p>
-              {caravan.name} perished under the harsh desert conditions after
-              three game days without water.
-            </p>
+            <div className="results-layout">
+              <JourneySidebar caravan={caravan} />
+
+              <section className="results-content">
+                <p>
+                  {caravan.name} perished under the harsh desert conditions
+                  after three game days without water.
+                </p>
+              </section>
+            </div>
           )}
         </div>
       )}

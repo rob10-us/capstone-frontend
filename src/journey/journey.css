@@ -1,0 +1,15 @@
+/* Shared journey spacing */
+.journey-page,
+.journey-page * {
+  box-sizing: border-box;
+}
+
+.journey-page {
+  padding: 24px;
+  color: black;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.journey-page > h1 {
+  margin: 0 0 24px;
+}
