@@ -1,0 +1,41 @@
+.setup-page,
+.setup-page * {
+  box-sizing: border-box;
+}
+
+.setup-page {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  min-height: 80vh;
+  color: black;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.setup-content > p {
+  line-height: 1.5;
+}
+
+.setup-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.setup-visual {
+  display: grid;
+  place-items: center;
+  min-height: 600px;
+  background: #ddd;
+}
+
+.setup-content {
+  min-width: 0;
+  padding: 32px;
+}
+
+.setup-options,
+.setup-preview {
+  padding: 20px;
+  border: 1px solid black;
+}

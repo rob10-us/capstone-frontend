@@ -1,0 +1,38 @@
+/* Large area for the future scene image */
+.departure-layout {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 48px 24px;
+  border: 1px solid black;
+  background: white;
+}
+
+/* Text and button near the bottom */
+.departure-content {
+  width: 100%;
+  max-width: 800px;
+  padding: 24px;
+  border: 1px solid black;
+  text-align: center;
+}
+
+.departure-content h2 {
+  margin: 0 0 16px;
+}
+
+.departure-content p {
+  line-height: 1.5;
+}
+
+.departure-content button {
+  margin-top: 16px;
+  padding: 12px 24px;
+  cursor: pointer;
+}
+
+.departure-content button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

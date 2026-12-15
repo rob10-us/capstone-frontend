@@ -1,3 +1,5 @@
+import "./JourneySidebar.css";
+
 const sceneNames = {
   sijilmasa: "Sijilmasa",
   taghaza: "Taghaza",

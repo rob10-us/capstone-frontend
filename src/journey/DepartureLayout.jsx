@@ -1,3 +1,5 @@
+import "./DepartureLayout.css";
+
 /** displays the departure from a location with image, text, and click to continue button */
 export default function DepartureLayout({
   title,
