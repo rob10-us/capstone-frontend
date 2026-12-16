@@ -4,7 +4,7 @@
   padding: 32px;
   background: darkslategray;
   color: white;
-  font-family: Arial, sans-serif;
+  font-family: "Times New Roman", Times, serif, sans-serif;
 }
 
 .victory-content {
@@ -60,7 +60,7 @@
 .victory-message h3 {
   margin: 12px 0;
   font:
-    bold clamp(36px, 6vw, 72px) Georgia,
+    bold clamp(36px, 6vw, 72px) Times,
     serif;
 }
 .victory-message p {
