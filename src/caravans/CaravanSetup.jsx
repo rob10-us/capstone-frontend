@@ -90,13 +90,13 @@ export default function CaravanSetup() {
         <form action={onCreateCaravan} className="setup-form">
           <div className="setup-options">
             <label>
-              Caravan name
+              Choose a name for your Caravan
               <input type="text" name="name" required />
             </label>
 
             <label>
-              Choose 2 or 3 camels — {CAMEL_COST} gold and {CARGO_CAPACITY}{" "}
-              cargo spaces each.
+              Bring 2 or 3 camels — {CAMEL_COST} gold and {CARGO_CAPACITY} cargo
+              spaces each.
               <select
                 name="camels"
                 value={selectedCamels}

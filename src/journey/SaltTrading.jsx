@@ -1,3 +1,4 @@
+import "./SaltTrading.css";
 import { useState } from "react";
 import { SALT_COST, CARGO_CAPACITY } from "../caravans/caravanConstants.js";
 import { useAuth } from "../auth/AuthContext.jsx";
@@ -12,14 +13,12 @@ export default function SaltTrading({ caravan, onPurchase }) {
   const [isPurchasing, setIsPurchasing] = useState(false);
 
   const [saltToBuy, setSaltToBuy] = useState("0");
-  const [waterToUnload, setWaterToUnload] = useState("0");
 
   const saltQuantity = Number(saltToBuy);
-  const waterQuantity = Number(waterToUnload);
 
   const purchaseCost = saltQuantity * SALT_COST;
   const goldRemaining = caravan.gold - purchaseCost;
-  const waterRemaining = caravan.water - waterQuantity;
+  const waterRemaining = caravan.water;
   const totalSalt = caravan.salt + saltQuantity;
   const cargoCapacity = caravan.camels * CARGO_CAPACITY;
   const cargoUsed = waterRemaining + totalSalt;
@@ -39,7 +38,6 @@ export default function SaltTrading({ caravan, onPurchase }) {
         },
         body: JSON.stringify({
           saltToBuy: saltQuantity,
-          waterToUnload: waterQuantity,
         }),
       });
       if (!response.ok) {
@@ -50,7 +48,6 @@ export default function SaltTrading({ caravan, onPurchase }) {
 
       onPurchase(savedCaravan);
       setSaltToBuy("0");
-      setWaterToUnload("0");
     } catch (e) {
       setError(e.message);
     } finally {
@@ -61,46 +58,35 @@ export default function SaltTrading({ caravan, onPurchase }) {
   return (
     <section>
       <h3>Buy Salt at Taghaza</h3>
-      <form action={onConfirmPurchase}>
-        <label>
-          Choose how much salt to buy: {SALT_COST} gold per slab.
-          <input
-            type="number"
-            name="saltToBuy"
-            min="0"
-            step="1"
-            value={saltToBuy}
-            onChange={(e) => setSaltToBuy(e.target.value)}
-            required
-          />
-        </label>
+      <form action={onConfirmPurchase} className="trading-form">
+        <div className="trading-options">
+          <label>
+            Salt to buy: {SALT_COST} gold per slab.
+            <input
+              type="number"
+              name="saltToBuy"
+              min="0"
+              step="1"
+              value={saltToBuy}
+              onChange={(e) => setSaltToBuy(e.target.value)}
+              required
+            />
+          </label>
+        </div>
 
-        <label>
-          You can unload water to create cargo space. This is optional, you do
-          not get gold back.
-          <input
-            type="number"
-            name="waterToUnload"
-            min="0"
-            max={caravan.water}
-            step="1"
-            value={waterToUnload}
-            onChange={(e) => setWaterToUnload(e.target.value)}
-            required
-          />
-        </label>
+        <div className="trading-preview">
+          <p>Purchase cost: {purchaseCost} gold</p>
+          <p>Gold remaining: {goldRemaining}</p>
+          <p>Water remaining: {waterRemaining}</p>
+          <p>
+            Cargo used: {cargoUsed} of {cargoCapacity}
+          </p>
+        </div>
 
-        <p>Purchase cost: {purchaseCost} gold</p>
-        <p>Gold remaining: {goldRemaining}</p>
-        <p>Water remaining: {waterRemaining}</p>
         <p>
-          Cargo used: {cargoUsed} of {cargoCapacity}
-        </p>
-        <p>
-          A benevolent trader in the town warns you before you depart: “Your
-          caravan will need at least six waterskins to reach the next oasis.
-          Carry extra if you can, the desert has a way of delaying even the
-          best-prepared caravans.”
+          “Out here, water is crucial for successful journeys. Allow at least
+          six waterskins to reach the oasis, and carry extra for delays. Three
+          days without water and your caravan is lost.”
         </p>
 
         <button type="submit" disabled={isPurchasing}>

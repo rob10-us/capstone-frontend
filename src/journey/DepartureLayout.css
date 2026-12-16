@@ -6,7 +6,7 @@
   min-height: 80vh;
   padding: 48px 24px;
   border: 1px solid black;
-  background: white;
+  background: rgba(33, 122, 255, 0.445);
 }
 
 /* Text and button near the bottom */
@@ -16,6 +16,7 @@
   padding: 24px;
   border: 1px solid black;
   text-align: center;
+  background-color: white;
 }
 
 .departure-content h2 {

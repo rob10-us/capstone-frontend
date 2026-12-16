@@ -1,0 +1,89 @@
+.victory-layout {
+  display: flex;
+  min-height: 85vh;
+  padding: 32px;
+  background: darkslategray;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.victory-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+  min-width: 0;
+  text-align: center;
+}
+
+.victory-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 760px;
+  padding: 24px;
+  border: 4px double white;
+  background: black;
+}
+.victory-stats p {
+  margin: 0;
+  line-height: 1.5;
+}
+.victory-stats strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 28px;
+}
+
+.victory-score {
+  grid-column: 1 / -1;
+  padding-bottom: 20px;
+  border-bottom: 1px solid white;
+}
+.victory-score span {
+  color: white;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.victory-score strong {
+  font:
+    bold 64px Georgia,
+    serif;
+}
+
+.victory-message {
+  max-width: 900px;
+}
+.victory-message h3 {
+  margin: 12px 0;
+  font:
+    bold clamp(36px, 6vw, 72px) Georgia,
+    serif;
+}
+.victory-message p {
+  font-size: 20px;
+  line-height: 1.5;
+}
+.victory-message a {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 16px 32px;
+  background: white;
+  color: black;
+  font-weight: bold;
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .victory-layout {
+    padding: 20px;
+  }
+  .victory-content {
+    gap: 40px;
+  }
+  .victory-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

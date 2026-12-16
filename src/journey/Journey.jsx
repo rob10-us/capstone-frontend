@@ -8,6 +8,8 @@ import DepartureLayout from "./DepartureLayout.jsx";
 import ChoiceLayout from "./ChoiceLayout.jsx";
 import JourneySidebar from "./JourneySidebar.jsx";
 import "./journey.css";
+import "./Victory.css";
+import "./Perished.css";
 
 const API = import.meta.env.VITE_API;
 
@@ -142,9 +144,12 @@ export default function Journey() {
       "leaving_oasis",
     ].includes(caravan.current_scene);
 
+  const isEnding =
+    caravan && ["completed", "perished"].includes(caravan.status);
+
   return (
     <section className="journey-page">
-      {!isDeparture && <h1>Caravan Journey</h1>}
+      {!isDeparture && !isEnding && <h1>Caravan Journey</h1>}
 
       {!token ? (
         <p>You need to log in to load your caravan</p>
@@ -182,6 +187,9 @@ export default function Journey() {
                 <JourneySidebar caravan={caravan} />
 
                 <section className="trading-content">
+                  <div className="trading-image-placeholder">
+                    Taghaza image here
+                  </div>
                   <p>
                     You have reached Taghaza. Buy salt here to sell for gold in
                     Walata—but leave enough room for the water your caravan
@@ -255,36 +263,39 @@ export default function Journey() {
 
           {caravan.status === "completed" &&
             caravan.current_scene === "walata" && (
-              <div className="results-layout">
-                <JourneySidebar caravan={caravan} />
+              <div className="victory-layout">
+                <section className="victory-content">
+                  <div className="victory-stats">
+                    <p className="victory-score">
+                      Final Score: {caravan.score}
+                    </p>
 
-                <section className="results-content">
-                  <h3>Victory! Your Caravan Reached Walata!</h3>
-                  <p>
-                    At last, your weary caravan arrives in Walata. The salt you
-                    carried across the Sahara has been sold. Enjoy your
-                    hard-earned riches!{" "}
-                  </p>
+                    <p>Salt delivered: {caravan.salt_delivered} slabs</p>
+                    <p>Days to Reach Walata: {caravan.days_elapsed}</p>
+                    <p>Surviving camels: {caravan.camels}</p>
+                  </div>
 
-                  <p>Salt delivered: {caravan.salt_delivered} slabs</p>
-                  <p>Final score: {caravan.score}</p>
-                  <p>Days to Reach Walata: {caravan.days_elapsed}</p>
-                  <p>Surviving camels: {caravan.camels}</p>
-                  <p>Need to figure out what to include on this screen</p>
-
-                  <Link to="/setup">Start a New Caravan</Link>
+                  <div className="victory-message">
+                    <h3>Victory! Your Caravan Reached Walata!</h3>
+                    <p>
+                      At last, your weary caravan arrives in Walata. The salt
+                      you carried across the Sahara has been sold. Enjoy your
+                      hard-earned riches!{" "}
+                    </p>
+                    <Link to="/setup">Start a New Caravan</Link>
+                  </div>
                 </section>
               </div>
             )}
           {caravan.status === "perished" && (
-            <div className="results-layout">
-              <JourneySidebar caravan={caravan} />
-
-              <section className="results-content">
+            <div className="perished-layout">
+              <section className="perished-content">
+                <h3>Your Journey Ends Here</h3>
                 <p>
                   {caravan.name} perished under the harsh desert conditions
                   after three game days without water.
                 </p>
+                <Link to="/setup">Start a New Caravan</Link>
               </section>
             </div>
           )}

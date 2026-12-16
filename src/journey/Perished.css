@@ -1,0 +1,37 @@
+.perished-layout {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 85vh;
+  padding: 48px 24px;
+  background: white;
+  color: black;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.perished-content {
+  width: 100%;
+  max-width: 800px;
+  padding: 32px;
+  border: 1px solid black;
+  background: white;
+}
+.perished-content h3 {
+  margin: 0 0 16px;
+  font:
+    bold clamp(32px, 5vw, 56px) Georgia,
+    serif;
+}
+.perished-content p {
+  line-height: 1.6;
+  font-size: 18px;
+}
+.perished-content a {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 14px 28px;
+  border: 1px solid black;
+  color: black;
+  text-decoration: none;
+}

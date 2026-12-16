@@ -39,3 +39,33 @@
   padding: 20px;
   border: 1px solid black;
 }
+
+.setup-options {
+  display: grid;
+  gap: 16px;
+}
+.setup-options label {
+  display: grid;
+  grid-template-columns: 1fr 160px;
+  align-items: center;
+  gap: 12px;
+}
+
+.setup-options input,
+.setup-options select {
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+}
+.setup-options label > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.setup-form > button {
+  padding: 14px;
+  background: black;
+  color: white;
+  border: 1px solid black;
+  font: inherit;
+  cursor: pointer;
+}
