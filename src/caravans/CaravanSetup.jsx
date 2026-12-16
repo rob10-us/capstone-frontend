@@ -123,12 +123,6 @@ export default function CaravanSetup() {
                 onChange={(e) => setStartingWater(e.target.value)}
                 required
               />
-              {selectedCamels && (
-                <p>
-                  Your caravan can afford up to {maxWater} waterskins with this
-                  setup
-                </p>
-              )}
             </label>
 
             <label>

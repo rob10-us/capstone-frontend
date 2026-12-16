@@ -1,0 +1,60 @@
+.title-screen {
+  display: grid;
+  place-items: center;
+  min-height: 85vh;
+  padding: 48px 24px;
+  background: white;
+  color: black;
+  text-align: center;
+  font-family: "Times New Roman", serif;
+  border: solid black;
+}
+
+.title-content {
+  width: 100%;
+  max-width: 900px;
+}
+
+.title-setting {
+  margin: 0 0 20px;
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.title-content h1 {
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: clamp(56px, 10vw, 128px);
+  line-height: 1.1;
+}
+
+.title-subtitle {
+  margin: 12px 0 24px;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.title-description {
+  max-width: 600px;
+  margin: 0 auto 32px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.title-actions {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.title-button {
+  display: inline-block;
+  min-width: 240px;
+  padding: 16px 32px;
+  border: 1px solid black;
+  background: black;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}

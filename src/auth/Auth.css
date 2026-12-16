@@ -1,0 +1,97 @@
+.auth-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+  background: white;
+  color: black;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.auth-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 600px;
+  background: #ddd;
+}
+.auth-caption {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+}
+.auth-caption p {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.auth-caption h2 {
+  margin: 0;
+  font:
+    bold 36px Georgia,
+    serif;
+}
+
+.auth-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 48px;
+}
+.auth-content h1 {
+  margin: 0 0 12px;
+  font:
+    bold 36px Times,
+    serif;
+}
+.auth-content > p {
+  margin: 0 0 28px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.auth-form {
+  display: grid;
+  gap: 20px;
+}
+.auth-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.auth-form input,
+.auth-form button {
+  box-sizing: border-box;
+  width: auto;
+  padding: 12px;
+  border: 1px solid black;
+  font: inherit;
+}
+
+.auth-form button {
+  background: black;
+  color: white;
+  cursor: pointer;
+}
+
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+.auth-links a {
+  color: black;
+}
+
+@media (max-width: 760px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+  .auth-visual {
+    min-height: 240px;
+  }
+  .auth-content {
+    padding: 24px;
+  }
+}
