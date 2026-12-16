@@ -22,9 +22,15 @@ export default function TitleScreen() {
 
         <div className="title-actions">
           {token ? (
-            <Link to="/setup" className="title-button">
-              Start your Journey
-            </Link>
+            <>
+              <Link to="/load" className="title-button">
+                Load a Caravan
+              </Link>
+
+              <Link to="/setup" className="title-button">
+                Start your Journey
+              </Link>
+            </>
           ) : (
             <>
               <Link to="/login" className="title-button">

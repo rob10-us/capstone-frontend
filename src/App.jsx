@@ -5,6 +5,7 @@ import Register from "./auth/Register";
 import CaravanSetup from "./caravans/CaravanSetup.jsx";
 import TitleScreen from "./start/TitleScreen.jsx";
 import Journey from "./journey/Journey.jsx";
+import LoadCaravans from "./caravans/LoadCaravans.jsx";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/journey/:id" element={<Journey />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/load" element={<LoadCaravans />} />
       </Route>
     </Routes>
   );
