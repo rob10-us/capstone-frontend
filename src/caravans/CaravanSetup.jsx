@@ -90,7 +90,7 @@ export default function CaravanSetup() {
         <p>
           Out here, water is crucial for successful journeys. Carry extra for
           any potential delays the desert may throw at you. Three days without
-          water and your caravan will perish.”
+          water and your caravan will perish.
         </p>
 
         <form action={onCreateCaravan} className="setup-form">
