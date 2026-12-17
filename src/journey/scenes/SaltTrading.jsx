@@ -1,7 +1,7 @@
 import "./SaltTrading.css";
 import { useState } from "react";
-import { SALT_COST, CARGO_CAPACITY } from "../caravans/caravanConstants.js";
-import { useAuth } from "../auth/AuthContext.jsx";
+import { SALT_COST, CARGO_CAPACITY } from "../../caravans/caravanConstants.js";
+import { useAuth } from "../../auth/AuthContext.jsx";
 
 const API = import.meta.env.VITE_API;
 
@@ -83,11 +83,7 @@ export default function SaltTrading({ caravan, onPurchase }) {
           </p>
         </div>
 
-        <p>
-          “Out here, water is crucial for successful journeys. Allow at least
-          six waterskins to reach the oasis, and carry extra for delays. Three
-          days without water and your caravan is lost.”
-        </p>
+        <p>sandstorm warning text??</p>
 
         <button type="submit" disabled={isPurchasing}>
           {isPurchasing ? "Purchasing..." : "Confirm Purchase"}

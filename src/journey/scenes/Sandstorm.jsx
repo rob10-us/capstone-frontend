@@ -1,10 +1,41 @@
+import { useState } from "react";
+import { useAuth } from "../../auth/AuthContext";
+
+const API = import.meta.env.VITE_API;
+
 /** displays the sandstorm intro text and choices */
-export default function Sandstorm({
-  caravan,
-  onStormChoice,
-  isResolvingStorm,
-  stormError,
-}) {
+export default function Sandstorm({ caravan, onChoiceResolved }) {
+  const { token } = useAuth();
+
+  const [isResolvingStorm, setIsResolvingStorm] = useState(false);
+  const [stormError, setStormError] = useState(null);
+
+  const onStormChoice = async (choice) => {
+    setStormError(null);
+    setIsResolvingStorm(true);
+
+    try {
+      const response = await fetch(API + "/caravans/" + caravan.id + "/storm", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ choice }),
+      });
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+
+      const savedCaravan = await response.json();
+      onChoiceResolved(savedCaravan, choice);
+    } catch (e) {
+      setStormError(e.message);
+    } finally {
+      setIsResolvingStorm(false);
+    }
+  };
+
   return (
     <section>
       <h3>Caught in a Sandstorm</h3>

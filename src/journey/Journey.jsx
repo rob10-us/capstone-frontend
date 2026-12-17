@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { useAuth } from "../auth/AuthContext";
-import SaltTrading from "./SaltTrading.jsx";
-import Sandstorm from "./Sandstorm.jsx";
-import Oasis from "./Oasis.jsx";
-import DepartureLayout from "./DepartureLayout.jsx";
-import ChoiceLayout from "./ChoiceLayout.jsx";
-import JourneySidebar from "./JourneySidebar.jsx";
+import SaltTrading from "./scenes/SaltTrading.jsx";
+import Sandstorm from "./scenes/Sandstorm.jsx";
+import Oasis from "./scenes/Oasis.jsx";
+import DepartureLayout from "./components/DepartureLayout.jsx";
+import ChoiceLayout from "./components/ChoiceLayout.jsx";
+import JourneySidebar from "./components/JourneySidebar.jsx";
 import "./journey.css";
 import "./Victory.css";
 import "./Perished.css";
+import { getStormOutcome, getOasisOutcome } from "./outcomeMessages.js";
 
 const API = import.meta.env.VITE_API;
 
@@ -22,14 +23,12 @@ export default function Journey() {
   const [error, setError] = useState(null);
   const [isTraveling, setIsTraveling] = useState(false);
   const [travelError, setTravelError] = useState(null);
-  const [isResolvingStorm, setIsResolvingStorm] = useState(false);
-  const [stormError, setStormError] = useState(null);
-  const [isResolvingOasis, setIsResolvingOasis] = useState(false);
-  const [oasisError, setOasisError] = useState(null);
+  const [outcomeMessage, setOutcomeMessage] = useState("");
 
   useEffect(() => {
     setCaravan(null);
     setError(null);
+    setOutcomeMessage("");
 
     if (!token) return;
 
@@ -74,63 +73,11 @@ export default function Journey() {
 
       const savedCaravan = await response.json();
       setCaravan(savedCaravan);
+      setOutcomeMessage("");
     } catch (e) {
       setTravelError(e.message);
     } finally {
       setIsTraveling(false);
-    }
-  };
-
-  const onStormChoice = async (choice) => {
-    setStormError(null);
-    setIsResolvingStorm(true);
-
-    try {
-      const response = await fetch(API + "/caravans/" + id + "/storm", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ choice }),
-      });
-      if (!response.ok) {
-        throw new Error(await response.text());
-      }
-
-      const savedCaravan = await response.json();
-      setCaravan(savedCaravan);
-    } catch (e) {
-      setStormError(e.message);
-    } finally {
-      setIsResolvingStorm(false);
-    }
-  };
-
-  /** applies the oasis choice and displays the saved outcome */
-  const onOasisChoice = async (choice) => {
-    setOasisError(null);
-    setIsResolvingOasis(true);
-
-    try {
-      const response = await fetch(API + "/caravans/" + id + "/oasis", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ choice }),
-      });
-      if (!response.ok) {
-        throw new Error(await response.text());
-      }
-
-      const savedCaravan = await response.json();
-      setCaravan(savedCaravan);
-    } catch (e) {
-      setOasisError(e.message);
-    } finally {
-      setIsResolvingOasis(false);
     }
   };
 
@@ -164,7 +111,7 @@ export default function Journey() {
               <>
                 <DepartureLayout
                   title="Leaving Sijilmasa"
-                  description="A five-day journey lies between you and Taghaza, where you can buy salt. Your caravan uses one waterskin per game day. Check your caravan's supplies before setting out."
+                  description="A five-day journey lies between you and Taghaza, where you can buy salt to sell at the end of your Journey. Your caravan sets off into the harsh Sahara..."
                   buttonText="Click to Continue"
                   onTravel={onTravel}
                   isTraveling={isTraveling}
@@ -192,8 +139,7 @@ export default function Journey() {
                   </div>
                   <p>
                     You have reached Taghaza. Buy salt here to sell for gold in
-                    Walata—but leave enough room for the water your caravan
-                    needs to survive.
+                    Walata.
                   </p>
                   <SaltTrading caravan={caravan} onPurchase={setCaravan} />
                 </section>
@@ -204,7 +150,7 @@ export default function Journey() {
             caravan.current_scene === "leaving_taghaza" && (
               <DepartureLayout
                 title="Leaving Taghaza"
-                description="Your caravan's journey to Walata continues beyond the dunes, where an oasis offers a chance to replenish your water along the way. Make sure you are prepared before leaving Taghaza."
+                description="Your caravan's journey to Walata continues beyond the dunes, where an oasis offers a chance to replenish your water along the way. Six days of desert travel remain until your caravan reaches the Oasis"
                 buttonText="Click to Continue"
                 onTravel={onTravel}
                 isTraveling={isTraveling}
@@ -217,9 +163,12 @@ export default function Journey() {
               <ChoiceLayout caravan={caravan}>
                 <Sandstorm
                   caravan={caravan}
-                  onStormChoice={onStormChoice}
-                  isResolvingStorm={isResolvingStorm}
-                  stormError={stormError}
+                  onChoiceResolved={(savedCaravan, choice) => {
+                    setOutcomeMessage(
+                      getStormOutcome(choice, caravan, savedCaravan),
+                    );
+                    setCaravan(savedCaravan);
+                  }}
                 />
               </ChoiceLayout>
             )}
@@ -228,9 +177,8 @@ export default function Journey() {
             caravan.current_scene === "after_sandstorm" && (
               <DepartureLayout
                 title="The Dust Settles..."
-                description="The sandstorm has passed. Take stock of your caravan's camels
-                  and supplies before continuing toward the oasis on the road to
-                  Walata."
+                outcomeMessage={outcomeMessage}
+                description="The sandstorm has passed. Three days of desert travel remain until your caravan reaches the Oasis."
                 buttonText="Click to Continue"
                 onTravel={onTravel}
                 isTraveling={isTraveling}
@@ -242,9 +190,12 @@ export default function Journey() {
             <ChoiceLayout caravan={caravan}>
               <Oasis
                 caravan={caravan}
-                onOasisChoice={onOasisChoice}
-                isResolvingOasis={isResolvingOasis}
-                oasisError={oasisError}
+                onChoiceResolved={(savedCaravan, choice) => {
+                  setOutcomeMessage(
+                    getOasisOutcome(choice, caravan, savedCaravan),
+                  );
+                  setCaravan(savedCaravan);
+                }}
               />
             </ChoiceLayout>
           )}
@@ -253,6 +204,7 @@ export default function Journey() {
             caravan.current_scene === "leaving_oasis" && (
               <DepartureLayout
                 title="Leaving the Oasis"
+                outcomeMessage={outcomeMessage}
                 description="Beyond the palms of the oasis lies the final stretch to Walata. Five days of desert travel remain before you can sell your salt and claim the rewards of your journey."
                 buttonText="Click to Continue"
                 onTravel={onTravel}
@@ -267,7 +219,8 @@ export default function Journey() {
                 <section className="victory-content">
                   <div className="victory-stats">
                     <p className="victory-score">
-                      Final Score: {caravan.score}
+                      <span>Final Score:</span>
+                      <strong>{caravan.score}</strong>
                     </p>
 
                     <p>Salt delivered: {caravan.salt_delivered} slabs</p>
@@ -291,6 +244,9 @@ export default function Journey() {
             <div className="perished-layout">
               <section className="perished-content">
                 <h3>Your Journey Ends Here</h3>
+
+                {outcomeMessage && <p>{outcomeMessage}</p>}
+
                 <p>
                   {caravan.name} perished under the harsh desert conditions
                   after three game days without water.

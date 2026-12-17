@@ -4,6 +4,7 @@ import "./DepartureLayout.css";
 export default function DepartureLayout({
   title,
   description,
+  outcomeMessage,
   image,
   buttonText,
   onTravel,
@@ -16,6 +17,7 @@ export default function DepartureLayout({
 
       <div className="departure-content">
         <h2>{title}</h2>
+        {outcomeMessage && <p>{outcomeMessage}</p>}
         <p>{description}</p>
 
         <button type="button" onClick={onTravel} disabled={isTraveling}>

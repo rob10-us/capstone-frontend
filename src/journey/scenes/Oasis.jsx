@@ -1,10 +1,43 @@
+import { useState } from "react";
+import { useAuth } from "../../auth/AuthContext";
+
+const API = import.meta.env.VITE_API;
+
 /** displays the oasis intro text and choices */
-export default function Oasis({
-  caravan,
-  onOasisChoice,
-  isResolvingOasis,
-  oasisError,
-}) {
+export default function Oasis({ caravan, onChoiceResolved }) {
+  const { token } = useAuth();
+
+  const [isResolvingOasis, setIsResolvingOasis] = useState(false);
+  const [oasisError, setOasisError] = useState(null);
+
+  /** applies the oasis choice and displays the saved outcome */
+  const onOasisChoice = async (choice) => {
+    setOasisError(null);
+    setIsResolvingOasis(true);
+
+    try {
+      const response = await fetch(API + "/caravans/" + caravan.id + "/oasis", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ choice }),
+      });
+      if (!response.ok) {
+        throw new Error(await response.text());
+      }
+
+      const savedCaravan = await response.json();
+
+      onChoiceResolved(savedCaravan, choice);
+    } catch (e) {
+      setOasisError(e.message);
+    } finally {
+      setIsResolvingOasis(false);
+    }
+  };
+
   return (
     <section>
       <h3>A Desert Oasis</h3>
