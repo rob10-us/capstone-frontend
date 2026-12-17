@@ -1,0 +1,133 @@
+#navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #d7cbb6;
+  background: #161f39;
+  color: #fffcf4;
+  font-family: "Times New Roman", Times, serif;
+}
+
+#main-menu {
+  color: #fffcf4;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+#main-menu:hover {
+  color: #fad085;
+  text-decoration: underline;
+}
+
+#navbar nav:only-child {
+  margin-left: auto;
+}
+
+#navbar nav a,
+#navbar nav button {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid #fad085;
+  background: #253961;
+  color: #fffcf4;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#navbar nav a:hover,
+#navbar nav button:hover {
+  background: #fad085;
+  color: #161f39;
+}
+
+#navbar a:focus-visible,
+#navbar button:focus-visible {
+  outline: 2px solid #fad085;
+  outline-offset: 4px;
+}
+
+.journey-progress {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.progress-stop {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 8px;
+  color: #dddfea;
+  white-space: nowrap;
+}
+
+.progress-stop:last-child {
+  flex: 0;
+}
+
+.progress-marker {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #dddfea;
+  border-radius: 50%;
+}
+
+.progress-stop.reached .progress-marker {
+  border-color: #fad085;
+  background: #fad085;
+}
+
+.progress-stop.current {
+  color: #fad085;
+  font-weight: bold;
+}
+
+.progress-stop:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin: 0 12px;
+  background: #988972;
+}
+
+.progress-stop.passed::after {
+  background: #fad085;
+}
+
+.progress-stop.traveling::after {
+  height: 3px;
+  background: linear-gradient(to right, #fad085 50%, #988972 50%);
+}
+
+.progress-stop.departing::after {
+  background: linear-gradient(to right, #fad085 25%, #988972 25%);
+}
+
+@media (max-width: 760px) {
+  #navbar {
+    flex-wrap: wrap;
+  }
+
+  .journey-progress {
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+
+  .progress-stop {
+    gap: 4px;
+  }
+
+  .progress-stop:not(:last-child)::after {
+    margin: 0 5px;
+  }
+}

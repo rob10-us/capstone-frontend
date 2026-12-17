@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useOutletContext } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 import SaltTrading from "./scenes/SaltTrading.jsx";
 import Sandstorm from "./scenes/Sandstorm.jsx";
@@ -18,12 +18,19 @@ const API = import.meta.env.VITE_API;
 export default function Journey() {
   const { id } = useParams();
   const { token } = useAuth();
+  const { setNavbarProgressScene } = useOutletContext();
 
   const [caravan, setCaravan] = useState(null);
   const [error, setError] = useState(null);
   const [isTraveling, setIsTraveling] = useState(false);
   const [travelError, setTravelError] = useState(null);
   const [outcomeMessage, setOutcomeMessage] = useState("");
+
+  useEffect(() => {
+    setNavbarProgressScene(caravan ? caravan.current_scene : null);
+
+    return () => setNavbarProgressScene(null);
+  }, [caravan, setNavbarProgressScene]);
 
   useEffect(() => {
     setCaravan(null);
