@@ -2,17 +2,24 @@
 .choice-layout {
   display: grid;
   grid-template-columns: minmax(220px, 22%) minmax(0, 1fr);
-  gap: 24px;
-  padding: 24px;
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: 0;
+  row-gap: 24px;
+  padding: 0px;
   align-items: start;
+  min-height: 0;
+  border: none;
   background: #fffcf4;
   color: #1b263f;
 }
 
 /* Image box and encounter content */
 .choice-main {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
   min-width: 0;
-  border: 1px solid black;
+  min-height: 0;
   border: 1px solid #d7cbb6;
   background: #fffcf4;
 }
@@ -20,7 +27,8 @@
 .choice-image-placeholder {
   display: grid;
   place-items: center;
-  min-height: 280px;
+  flex: 1;
+  min-height: 0px;
   border-bottom: 1px solid #d7cbb6;
   background: #f5efe0;
   color: #1b263f;
@@ -28,6 +36,7 @@
 
 .choice-content {
   padding: 24px;
+  flex-shrink: 0;
 }
 
 .choice-content h3 {
@@ -74,4 +83,19 @@
 
 .choice-content output {
   color: #934421;
+}
+
+@media (max-width: 760px) {
+  .choice-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .choice-image-placeholder {
+    min-height: 220px;
+  }
+
+  .choice-options {
+    grid-template-columns: 1fr;
+  }
 }
