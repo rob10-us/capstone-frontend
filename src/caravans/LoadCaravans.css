@@ -1,0 +1,92 @@
+.load-page {
+  box-sizing: border-box;
+  width: 60%;
+  margin: 0 auto;
+  min-height: 80vh;
+  padding: 32px;
+  background: #fffcf4;
+  color: #1b263f;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.load-page h1 {
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+.load-description {
+  margin: 0 0 24px;
+  color: #1b263f;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.load-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.load-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #d7cbb6;
+  background: #f5efe0;
+}
+
+.load-list h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.load-list p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.load-button {
+  display: block;
+  margin-top: auto;
+  padding: 12px 20px;
+  border: 1px solid #253961;
+  background: #253961;
+  color: #fffcf4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.load-button:hover {
+  border-color: #161f39;
+  background: #161f39;
+}
+
+.load-menu-actions {
+  display: flex;
+  flex-wrap: flex;
+  gap: 24px;
+  margin-top: 24p;
+}
+
+.load-page > p a {
+  color: #253961;
+}
+
+.load-page output {
+  color: #934421;
+}
+
+@media (max-width: 760px) {
+  .load-page {
+    padding: 24px;
+  }
+
+  .load-list {
+    grid-template-columns: 1fr;
+  }
+}

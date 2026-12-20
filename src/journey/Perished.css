@@ -4,25 +4,27 @@
   justify-content: center;
   min-height: 85vh;
   padding: 48px 24px;
-  background: white;
-  color: black;
+  background: #161f39;
+  color: #fffcf4;
   font-family: Arial, sans-serif;
   text-align: center;
-  border: solid black;
+  border: solid #d7cbb6;
 }
 
 .perished-content {
   width: 100%;
   max-width: 800px;
   padding: 32px;
-  border: 1px solid black;
-  background: white;
+  border: 1px solid #d7cbb6;
+  background: #fffcf4;
+  color: #1b263f;
 }
 .perished-content h3 {
   margin: 0 0 16px;
   font:
     bold clamp(32px, 5vw, 56px) Georgia,
     serif;
+  color: #934421;
 }
 .perished-content p {
   line-height: 1.6;
@@ -32,7 +34,13 @@
   display: inline-block;
   margin-top: 16px;
   padding: 14px 28px;
-  border: 1px solid black;
-  color: black;
+  border: 1px solid #253961;
+  background: #253961;
+  color: #fffcf4;
   text-decoration: none;
+}
+
+.perished-content a:hover {
+  border-color: #161f39;
+  background: #161f39;
 }

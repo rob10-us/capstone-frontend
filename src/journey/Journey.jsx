@@ -102,9 +102,9 @@ export default function Journey() {
     caravan && ["completed", "perished"].includes(caravan.status);
 
   return (
-    <section className="journey-page">
-      {!isDeparture && !isEnding && <h1>Caravan Journey</h1>}
-
+    <section
+      className={`journey-page ${isDeparture ? "journey-departure" : ""}`}
+    >
       {!token ? (
         <p>You need to log in to load your caravan</p>
       ) : error ? (
@@ -115,24 +115,14 @@ export default function Journey() {
         <div>
           {caravan.status === "active" &&
             caravan.current_scene === "sijilmasa" && (
-              <>
-                <DepartureLayout
-                  title="Leaving Sijilmasa"
-                  description="A five-day journey lies between you and Taghaza, where you can buy salt to sell at the end of your Journey. Your caravan sets off into the harsh Sahara..."
-                  buttonText="Click to Continue"
-                  onTravel={onTravel}
-                  isTraveling={isTraveling}
-                  travelError={travelError}
-                />
-
-                {caravan.water < 5 && (
-                  <p>
-                    Your water will run out before Taghaza. Your caravan can
-                    survive fewer than three game days without water, but the
-                    countdown carries into the next leg unless you refill.
-                  </p>
-                )}
-              </>
+              <DepartureLayout
+                title="Leaving Sijilmasa"
+                description="A five-day journey lies between you and Taghaza, where you can buy salt to sell at the end of your Journey. Your caravan sets off into the harsh Sahara..."
+                buttonText="Click to Continue"
+                onTravel={onTravel}
+                isTraveling={isTraveling}
+                travelError={travelError}
+              />
             )}
 
           {caravan.status === "active" &&
@@ -144,10 +134,7 @@ export default function Journey() {
                   <div className="trading-image-placeholder">
                     Taghaza image here
                   </div>
-                  <p>
-                    You have reached Taghaza. Buy salt here to sell for gold in
-                    Walata.
-                  </p>
+
                   <SaltTrading caravan={caravan} onPurchase={setCaravan} />
                 </section>
               </div>

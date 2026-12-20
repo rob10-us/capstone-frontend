@@ -7,7 +7,8 @@
   display: grid;
   grid-template-columns: 42% minmax(0, 1fr);
   min-height: 80vh;
-  color: black;
+  background: #fffcf4;
+  color: #1b263f;
   font-family: "Times New Roman", Times, serif;
 }
 
@@ -26,24 +27,32 @@
   display: grid;
   place-items: center;
   min-height: 600px;
-  background: #ddd;
+  background: #f5efe0;
+  color: #1b263f;
 }
 
 .setup-content {
   min-width: 0;
   padding: 32px;
+  background: #fffcf4;
 }
 
 .setup-options,
 .setup-preview {
   padding: 20px;
-  border: 1px solid black;
+  border: 1px solid #d7cbb6;
 }
 
 .setup-options {
   display: grid;
   gap: 16px;
+  background: #fffcf4;
 }
+
+.setup-preview {
+  background: #fffcf4;
+}
+
 .setup-options label {
   display: grid;
   grid-template-columns: 1fr 160px;
@@ -56,6 +65,9 @@
   width: 100%;
   padding: 8px;
   font: inherit;
+  border-color: #d7cbb6;
+  background: #ffffff;
+  color: #1b263f;
 }
 .setup-options label > p {
   grid-column: 1 / -1;
@@ -63,9 +75,18 @@
 }
 .setup-form > button {
   padding: 14px;
-  background: black;
-  color: white;
-  border: 1px solid black;
+  background: #253961;
+  color: #fffcf4;
+  border: 1px solid #253961;
   font: inherit;
   cursor: pointer;
+}
+
+.setup-form > button:hover:not(:disabled) {
+  background: #161f39;
+  border-color: #161f39;
+}
+
+.setup-form > output {
+  color: #934421;
 }

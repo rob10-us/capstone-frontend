@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+@media (max-width: 760px) {
+  #root {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  main {
+    grid-template-rows: auto;
+  }
+}

@@ -57,23 +57,28 @@ export default function SaltTrading({ caravan, onPurchase }) {
 
   return (
     <section>
-      <h3>Buy Salt at Taghaza</h3>
       <form action={onConfirmPurchase} className="trading-form">
-        <div className="trading-options">
-          <label>
-            Salt to buy: {SALT_COST} gold per slab.
-            <input
-              type="number"
-              name="saltToBuy"
-              min="0"
-              step="1"
-              value={saltToBuy}
-              onChange={(e) => setSaltToBuy(e.target.value)}
-              required
-            />
-          </label>
+        <div className="trading-details">
+          <div className="trading-options">
+            <h3>Some Salt for the Road...</h3>
+            <p>
+              Your caravan makes its first stop in Taghaza. Load up on salt here
+              to sell for gold in Walata.
+            </p>
+            <label>
+              Purchase salt: {SALT_COST} gold per slab.
+              <input
+                type="number"
+                name="saltToBuy"
+                min="0"
+                step="1"
+                value={saltToBuy}
+                onChange={(e) => setSaltToBuy(e.target.value)}
+                required
+              />
+            </label>
+          </div>
         </div>
-
         <div className="trading-preview">
           <p>Purchase cost: {purchaseCost} gold</p>
           <p>Gold remaining: {goldRemaining}</p>
@@ -82,8 +87,6 @@ export default function SaltTrading({ caravan, onPurchase }) {
             Cargo used: {cargoUsed} of {cargoCapacity}
           </p>
         </div>
-
-        <p>sandstorm warning text??</p>
 
         <button type="submit" disabled={isPurchasing}>
           {isPurchasing ? "Purchasing..." : "Confirm Purchase"}

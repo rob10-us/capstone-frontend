@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useAuth } from "../auth/AuthContext";
+import "./LoadCaravans.css";
 
 const API = import.meta.env.VITE_API;
 
@@ -40,8 +41,11 @@ export default function LoadCaravans() {
   }, [token]);
 
   return (
-    <section>
-      <h1>Load a Caravan</h1>
+    <section className="load-page">
+      <h1>Your Caravans</h1>
+      <p className="load-description">
+        Choose a saved caravan to continue your journey or view its results.
+      </p>
 
       {!token ? (
         <p>
@@ -54,7 +58,7 @@ export default function LoadCaravans() {
       ) : caravans.length === 0 ? (
         <p>You haven't started a caravan yet.</p>
       ) : (
-        <ul>
+        <ul className="load-list">
           {caravans.map((caravan) => (
             <li key={caravan.id}>
               <h2>{caravan.name}</h2>
@@ -62,7 +66,7 @@ export default function LoadCaravans() {
               <p>Status: {caravan.status}</p>
               <p>Location: {caravan.current_scene.replaceAll("_", " ")}</p>
 
-              <Link to={"/journey/" + caravan.id}>
+              <Link to={"/journey/" + caravan.id} className="load-button">
                 {caravan.status === "active"
                   ? "Continue Journey"
                   : "View Journey Results"}
@@ -71,11 +75,6 @@ export default function LoadCaravans() {
           ))}
         </ul>
       )}
-
-      <div>
-        {token && <Link to="/setup">Start a New Caravan</Link>}
-        <Link to="/">Back to Title Screen</Link>
-      </div>
     </section>
   );
 }

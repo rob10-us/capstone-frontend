@@ -4,6 +4,8 @@
   min-height: 80vh;
   background: white;
   color: black;
+  background: #fffcf4;
+  color: #1b263f;
   font-family: "Times New Roman", Times, serif;
 }
 
@@ -12,7 +14,8 @@
   display: grid;
   place-items: center;
   min-height: 600px;
-  background: #ddd;
+  background: #f5efe0;
+  color: #1b263f;
 }
 .auth-caption {
   position: absolute;
@@ -37,6 +40,7 @@
   justify-content: center;
   min-width: 0;
   padding: 48px;
+  background: #fffcf4;
 }
 .auth-content h1 {
   margin: 0 0 12px;
@@ -46,7 +50,7 @@
 }
 .auth-content > p {
   margin: 0 0 28px;
-  color: #555;
+  color: #514c47;
   line-height: 1.5;
 }
 
@@ -64,13 +68,19 @@
   box-sizing: border-box;
   width: auto;
   padding: 12px;
-  border: 1px solid black;
+  border: 1px solid #d7cbb6;
   font: inherit;
 }
 
+.auth-form input {
+  background: #ffffff;
+  color: #1b263f;
+}
+
 .auth-form button {
-  background: black;
-  color: white;
+  background: #253961;
+  border-color: #253961;
+  color: #fffcf4;
   cursor: pointer;
 }
 
@@ -81,7 +91,11 @@
   margin-top: 24px;
 }
 .auth-links a {
-  color: black;
+  color: #253961;
+}
+
+.auth-links a:hover {
+  color: #934421;
 }
 
 @media (max-width: 760px) {

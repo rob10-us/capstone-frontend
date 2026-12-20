@@ -3,22 +3,27 @@
   display: grid;
   grid-template-columns: minmax(220px, 22%) minmax(0, 1fr);
   gap: 24px;
+  padding: 24px;
   align-items: start;
+  background: #fffcf4;
+  color: #1b263f;
 }
 
 /* Image box and encounter content */
 .choice-main {
   min-width: 0;
   border: 1px solid black;
+  border: 1px solid #d7cbb6;
+  background: #fffcf4;
 }
 
 .choice-image-placeholder {
   display: grid;
   place-items: center;
   min-height: 280px;
-  border-bottom: 1px solid black;
-  background: darkslategray;
-  color: white;
+  border-bottom: 1px solid #d7cbb6;
+  background: #f5efe0;
+  color: #1b263f;
 }
 
 .choice-content {
@@ -44,17 +49,29 @@
   display: flex;
   flex-direction: column;
   padding: 16px;
-  border: 1px solid black;
-  background: white;
+  border: 1px solid #d7cbb6;
+  background: #fffcf4;
 }
 
 .choice-options button {
   margin-top: auto;
   padding: 12px;
   cursor: pointer;
+  border-color: #253961;
+  background: #253961;
+  color: #fffcf4;
+}
+
+.choice-options button:hover:not(:disabled) {
+  border-color: #161f39;
+  background: #161f39;
 }
 
 .choice-options button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.choice-content output {
+  color: #934421;
 }

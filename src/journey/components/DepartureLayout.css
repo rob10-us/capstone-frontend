@@ -3,10 +3,12 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  min-height: 80vh;
+  min-height: 0;
+  box-sizing: border-box;
   padding: 48px 24px;
-  border: 1px solid black;
-  background: rgba(33, 122, 255, 0.445);
+  border: 1px solid #d7cbb6;
+  background: #f5efe0;
+  color: #1b263f;
 }
 
 /* Text and button near the bottom */
@@ -14,9 +16,10 @@
   width: 100%;
   max-width: 800px;
   padding: 24px;
-  border: 1px solid black;
+  border: 1px solid #d7cbb6;
   text-align: center;
-  background-color: white;
+  background-color: #fffcf4;
+  color: #1b263f;
 }
 
 .departure-content h2 {
@@ -30,10 +33,22 @@
 .departure-content button {
   margin-top: 16px;
   padding: 12px 24px;
+  border-color: #253961;
+  background: #253961;
+  color: #fffcf4;
   cursor: pointer;
+}
+
+.departure-content button:hover:not(:disabled) {
+  border-color: #161f39;
+  background: #161f39;
 }
 
 .departure-content button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.departure-content output {
+  color: #934421;
 }
