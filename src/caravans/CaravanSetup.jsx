@@ -72,8 +72,7 @@ export default function CaravanSetup() {
 
   return (
     <section className="setup-page">
-      <div className="setup-visual">Image or route map</div>
-
+      <div className="setup-visual" />
       <div className="setup-content">
         <h1>Saltbound: Survive the Sahara</h1>
         <h2>Outfit your Caravan</h2>

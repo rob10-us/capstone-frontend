@@ -2,10 +2,16 @@
   display: flex;
   min-height: 85vh;
   padding: 32px;
-  background: #161f39;
   color: #fffcf4;
   font-family: "Times New Roman", Times, serif, sans-serif;
   border: solid #d7cbb6;
+  background-color: #161f39;
+  background-image:
+    linear-gradient(rgba(22, 31, 57, 0.65), rgba(22, 31, 57, 0.65)),
+    url("../assets/walata.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .victory-content {

@@ -1,9 +1,16 @@
 .title-screen {
   display: grid;
   place-items: center;
-  min-height: 85vh;
+  min-height: 0px;
+  box-sizing: border-box;
   padding: 48px 24px;
-  background: #161f39;
+  background-color: #161f39;
+  background-image:
+    linear-gradient(rgba(22, 31, 57, 0.45), rgba(22, 31, 57, 0.45)),
+    url("../assets/title.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: #fffcf4;
   text-align: center;
   font-family: "Times New Roman", serif;
@@ -35,12 +42,17 @@
   letter-spacing: 2px;
 }
 
+.title-content h1,
+.title-subtitle {
+  text-shadow: 0 2px 6px #161f39;
+}
+
 .title-description {
   max-width: 600px;
   margin: 0 auto 32px;
-  font-size: 16px;
+  font-size: 19px;
   line-height: 1.6;
-  color: #dddfea;
+  color: #fffcf4;
 }
 
 .title-actions {

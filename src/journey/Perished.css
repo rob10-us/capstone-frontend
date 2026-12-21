@@ -4,19 +4,23 @@
   justify-content: center;
   min-height: 85vh;
   padding: 48px 24px;
-  background: #161f39;
   color: #fffcf4;
   font-family: Arial, sans-serif;
   text-align: center;
   border: solid #d7cbb6;
+  background-color: #161f39;
+  background-image:
+    linear-gradient(rgba(22, 31, 57, 0.5), rgba(22, 31, 57, 0.65)),
+    url("../assets/game-over.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .perished-content {
   width: 100%;
   max-width: 800px;
   padding: 32px;
-  border: 1px solid #d7cbb6;
-  background: #fffcf4;
   color: #1b263f;
 }
 .perished-content h3 {
@@ -24,11 +28,18 @@
   font:
     bold clamp(32px, 5vw, 56px) Georgia,
     serif;
-  color: #934421;
+  color: #fffcf4;
+  text-shadow:
+    0 2px 4px rgba(22, 31, 57, 0.95),
+    0 0 12px rgba(22, 31, 57, 0.8);
 }
 .perished-content p {
   line-height: 1.6;
   font-size: 18px;
+  color: #fffcf4;
+  text-shadow:
+    0 2px 4px rgba(22, 31, 57, 0.95),
+    0 0 12px rgba(22, 31, 57, 0.8);
 }
 .perished-content a {
   display: inline-block;

@@ -11,6 +11,12 @@ import "./journey.css";
 import "./Victory.css";
 import "./Perished.css";
 import { getStormOutcome, getOasisOutcome } from "./outcomeMessages.js";
+import sandstormImage from "../assets/sandstorm.jpg";
+import oasisImage from "../assets/oasis.jpg";
+import sijilmasaImage from "../assets/sijilmasa-sunrise.jpg";
+import leavingTaghazaImage from "../assets/leaving-taghaza.jpg";
+import afterSandstormImage from "../assets/after-sandstorm.jpg";
+import leavingOasisImage from "../assets/leaving-oasis.jpg";
 
 const API = import.meta.env.VITE_API;
 
@@ -116,6 +122,7 @@ export default function Journey() {
           {caravan.status === "active" &&
             caravan.current_scene === "sijilmasa" && (
               <DepartureLayout
+                image={sijilmasaImage}
                 title="Leaving Sijilmasa"
                 description="A five-day journey lies between you and Taghaza, where you can buy salt to sell at the end of your Journey. Your caravan sets off into the harsh Sahara..."
                 buttonText="Click to Continue"
@@ -131,9 +138,7 @@ export default function Journey() {
                 <JourneySidebar caravan={caravan} />
 
                 <section className="trading-content">
-                  <div className="trading-image-placeholder">
-                    Taghaza image here
-                  </div>
+                  <div className="trading-image-placeholder" />
 
                   <SaltTrading caravan={caravan} onPurchase={setCaravan} />
                 </section>
@@ -143,6 +148,7 @@ export default function Journey() {
           {caravan.status === "active" &&
             caravan.current_scene === "leaving_taghaza" && (
               <DepartureLayout
+                image={leavingTaghazaImage}
                 title="Leaving Taghaza"
                 description="Your caravan's journey to Walata continues beyond the dunes, where an oasis offers a chance to replenish your water along the way. Six days of desert travel remain until your caravan reaches the Oasis"
                 buttonText="Click to Continue"
@@ -154,7 +160,7 @@ export default function Journey() {
 
           {caravan.status === "active" &&
             caravan.current_scene === "sandstorm" && (
-              <ChoiceLayout caravan={caravan}>
+              <ChoiceLayout caravan={caravan} image={sandstormImage}>
                 <Sandstorm
                   caravan={caravan}
                   onChoiceResolved={(savedCaravan, choice) => {
@@ -170,6 +176,7 @@ export default function Journey() {
           {caravan.status === "active" &&
             caravan.current_scene === "after_sandstorm" && (
               <DepartureLayout
+                image={afterSandstormImage}
                 title="The Dust Settles..."
                 outcomeMessage={outcomeMessage}
                 description="The sandstorm has passed. Three days of desert travel remain until your caravan reaches the Oasis."
@@ -181,7 +188,7 @@ export default function Journey() {
             )}
 
           {caravan.status === "active" && caravan.current_scene === "oasis" && (
-            <ChoiceLayout caravan={caravan}>
+            <ChoiceLayout caravan={caravan} image={oasisImage}>
               <Oasis
                 caravan={caravan}
                 onChoiceResolved={(savedCaravan, choice) => {
@@ -197,6 +204,7 @@ export default function Journey() {
           {caravan.status === "active" &&
             caravan.current_scene === "leaving_oasis" && (
               <DepartureLayout
+                image={leavingOasisImage}
                 title="Leaving the Oasis"
                 outcomeMessage={outcomeMessage}
                 description="Beyond the palms of the oasis lies the final stretch to Walata. Five days of desert travel remain before you can sell your salt and claim the rewards of your journey."

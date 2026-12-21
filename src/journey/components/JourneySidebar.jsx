@@ -1,4 +1,7 @@
 import "./JourneySidebar.css";
+import taghazaMap from "../../assets/maps/taghaza-map.png";
+import sandstormMap from "../../assets/maps/sandstorm-map.png";
+import oasisMap from "../../assets/maps/oasis-map.png";
 
 const sceneNames = {
   sijilmasa: "Sijilmasa",
@@ -11,19 +14,13 @@ const sceneNames = {
   walata: "Walata",
 };
 
-const nextStops = {
-  sijilmasa: { name: "Taghaza", days: 5 },
-  taghaza: { name: "Oasis", days: 6 },
-  leaving_taghaza: { name: "Oasis", days: 6 },
-  sandstorm: { name: "Oasis", days: 3 },
-  after_sandstorm: { name: "Oasis", days: 3 },
-  oasis: { name: "Walata", days: 5 },
-  leaving_oasis: { name: "Walata", days: 5 },
+const sceneMaps = {
+  taghaza: taghazaMap,
+  sandstorm: sandstormMap,
+  oasis: oasisMap,
 };
 
 export default function JourneySidebar({ caravan }) {
-  const nextStop = nextStops[caravan.current_scene];
-
   return (
     <div className="journey-sidebar-column">
       <aside className="journey-sidebar">
@@ -35,13 +32,6 @@ export default function JourneySidebar({ caravan }) {
             ? "Between Sijilmasa and Taghaza"
             : (sceneNames[caravan.current_scene] ?? caravan.current_scene)}
         </p>
-
-        {nextStop && caravan.status === "active" && (
-          <div>
-            <p>Next Destination: {nextStop.name}</p>
-            <p>Travel days remaining: {nextStop.days}</p>
-          </div>
-        )}
 
         <p>Days elapsed: {caravan.days_elapsed}</p>
         <p>Water: {caravan.water}</p>
@@ -60,7 +50,14 @@ export default function JourneySidebar({ caravan }) {
         <p>Status: {caravan.status}</p>
       </aside>
 
-      <div className="journey-map-placeholder">Map image here</div>
+      <div className="journey-map-placeholder">
+        {sceneMaps[caravan.current_scene] && (
+          <img
+            src={sceneMaps[caravan.current_scene]}
+            alt="Caravan route showing the next destination and travel time"
+          />
+        )}
+      </div>
     </div>
   );
 }

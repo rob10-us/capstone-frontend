@@ -29,6 +29,10 @@
   min-height: 600px;
   background: #f5efe0;
   color: #1b263f;
+  background-image: url("../assets/caravan-setup.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .setup-content {

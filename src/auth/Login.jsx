@@ -28,7 +28,6 @@ export default function Login() {
   return (
     <section className="auth-page">
       <div className="auth-visual">
-        <p>Caravan Login/Create Account Image</p>
         <div className="auth-caption">
           <p>The Sahara - 1352</p>
           <h2>Saltbound</h2>

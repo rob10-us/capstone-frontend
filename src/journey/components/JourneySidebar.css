@@ -12,15 +12,23 @@
   color: #1b263f;
   min-height: 0;
   overflow-y: auto;
+  font-size: 18px;
 }
 
 .journey-sidebar p {
-  margin: 8px 0;
-  line-height: 1.4;
+  margin: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid #d7cbb6;
+  line-height: 1.3;
 }
 
 .journey-sidebar h2 {
-  margin-top: 0;
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d7cbb6;
+  font-size: 28px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .journey-map-placeholder {
@@ -31,6 +39,14 @@
   border: 1px solid #d7cbb6;
   background: #f5efe0;
   color: #1b263f;
+}
+
+.journey-map-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
 }
 
 @media (max-width: 760px) {
