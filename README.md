@@ -1,10 +1,3 @@
-# Frontend Template
+Saltbound is a full-stack historical resource-management game set in the Sahara in 1352. Players lead a merchant caravan from Sijilmasa through Taghaza to Walata, balancing water, cargo space, and salt.
 
-You can use this repository as a template for your frontend. It provides a very simple
-React Router layout with a navbar and an `AuthContext` with login and register pages.
-
-## Usage
-
-1. Change the name of the package in `package.json`.
-2. Update the environment variables in `example.env` and rename the file to `.env`.
-3. Build components and add routes to them in `App.jsx`.
+As a former AP World History teacher, I created this project to help players explore trade, scarcity, and risk through historical decision-making.
